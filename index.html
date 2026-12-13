@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Физика без страха — Книжка о Кронига—Пенни</title>
-<meta name="description" content="20 коротких визуальных уроков о модели Кронига—Пенни: от нуля до понимания графиков и защиты.">
+<title>Физика без страха — 82 маленьких урока по отчёту</title>
+<meta name="description" content="Книжка-раскраска из 82 маленьких интерактивных уроков. Каждый урок последовательно привязан к конкретным строкам отчёта по модели Кронига—Пенни.">
 <style>
+
 :root{--ink:#24324a;--muted:#60718a;--paper:#fffdf5;--line:#dce4ef;--blue:#dceeff;--yellow:#fff0b8;--pink:#ffe0e8;--green:#dcf7e8;--purple:#eee5ff;--orange:#ffe7ce;--accent:#3569b7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf0f7;color:var(--ink);font:17px/1.65 "Trebuchet MS",system-ui,sans-serif}
 header{position:sticky;top:0;z-index:5;background:#fffffff0;border-bottom:2px solid var(--line);padding:10px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -29,106 +30,1256 @@ footer{display:flex;justify-content:space-between;gap:10px;margin-top:28px;align
 details{background:#f5f7fb;padding:12px 15px;border-radius:13px;margin:12px 0}summary{cursor:pointer;font-weight:900}
 .legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:13px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}
 @media print{body{background:white}.sheet{page-break-after:always;min-height:0;box-shadow:none;border:1px solid #aaa;margin:0;border-radius:0}.sheet:before,header,footer button{display:none}main{max-width:none;margin:0;padding:0}.sheet{padding:18mm}a{color:inherit}}
+
+header{gap:12px}
+nav{max-width:560px}
+nav a{font-size:11px}
+main{max-width:980px}
+.sheet{min-height:0}
+.source{background:#edf4ff;border:1px solid #c5d8f1;border-radius:12px;padding:11px 14px;font-size:14px;margin:12px 0}
+.source a{font-weight:900;color:#245a9c}
+.report-quote{background:#f6f7fa;border-left:5px solid #8da4c2;border-radius:0 12px 12px 0;padding:13px 16px;font-size:14px;color:#53647b}
+.kid{background:#fffaf0;border:2px solid #f0d99d;border-radius:18px;padding:16px;margin-top:16px}
+.kid h3{color:#315f9f}
+.picture{display:flex;align-items:center;gap:14px;background:#fff;border:2px dashed #cbd6e5;border-radius:16px;padding:12px;margin:8px 0 16px}
+.toy{font-size:48px;width:74px;height:74px;border-radius:22px;background:#f0f4fb;display:grid;place-items:center}
+.picture-label{font-size:14px;color:#71829a;font-weight:800}
+.analogy{background:#e8f4ff;border-radius:13px;padding:13px;margin:13px 0}
+.remember{background:#e8f8ee;border-radius:13px;padding:13px}
+.quiz{border:2px solid #ead69a;background:#fff7d9}
+footer a{color:#315f9f;font-weight:800;text-decoration:none}
+#old-book{margin-top:50px}
+.old-intro{background:#fff;border:2px solid #d5deeb;border-radius:20px;padding:22px;margin:24px 0}
+.old-intro h2{font-size:28px}
+@media(max-width:650px){header{position:relative}nav{max-width:100%}.sheet{min-height:0}.source{font-size:13px}}
 </style></head><body>
-<header><div class="brand">🧸 ФИЗИКА БЕЗ СТРАХА</div><div class="progress"><span id="bar"></span></div><div id="count" class="small">Лист 1 из 20</div><nav><a href="#s1">Старт</a><a href="#s5">Энергия</a><a href="#s10">Волна</a><a href="#s15">Графики</a><a href="#s20">Защита</a></nav></header>
+<header><div class="brand">🧸 ФИЗИКА БЕЗ СТРАХА</div><div class="progress"><span id="bar"></span></div><div id="count" class="small">Урок 1 из 88</div><nav><a href="#lesson-1">Начало</a><a href="#lesson-14">Теория</a><a href="#lesson-34">Формулы</a><a href="#lesson-53">Алгоритм</a><a href="#lesson-73">Результаты</a><a href="#old-book">Старая книжка</a></nav></header>
 <main>
+<section class="sheet"><div class="kicker">Большая книжка-раскраска · 88 маленьких уроков</div><h1>Отчёт превращается в понятную историю</h1><p class="lead">Идём строго по порядку отчёта. Один урок — один небольшой фрагмент. У каждого есть точная ссылка на строки отчёта, простое объяснение, бытовая аналогия и вопрос для самопроверки.</p><div class="visual"><svg viewBox="0 0 700 180" role="img" aria-label="Дорожка из последовательных разноцветных шагов"><path d="M45 95H655" stroke="#9bb3d0" stroke-width="8" stroke-linecap="round"/><g fill="#ffd77a" stroke="#b57b22" stroke-width="3"><circle cx="70" cy="95" r="22"/><circle cx="140" cy="95" r="22"/><circle cx="210" cy="95" r="22"/><circle cx="280" cy="95" r="22"/><circle cx="350" cy="95" r="22"/><circle cx="420" cy="95" r="22"/><circle cx="490" cy="95" r="22"/><circle cx="560" cy="95" r="22"/><circle cx="630" cy="95" r="22"/></g><g fill="#354d69" font-size="16" text-anchor="middle" font-weight="bold"><text x="70" y="101">1</text><text x="140" y="101">2</text><text x="210" y="101">3</text><text x="280" y="101">4</text><text x="350" y="101">5</text><text x="420" y="101">6</text><text x="490" y="101">7</text><text x="560" y="101">8</text><text x="630" y="101">9</text></g><text x="350" y="35" text-anchor="middle" font-size="20" fill="#354d69" font-weight="bold">От титульного листа до защиты</text><text x="350" y="155" text-anchor="middle" font-size="15" fill="#71829a">маленькие шаги → большое понимание</text></svg></div><div class="card yellow"><b>Как пользоваться:</b><br>1. Читай отчёт и книжку рядом.<br>2. Если преподаватель указал на абзац, смотри номер строк в карточке и нажимай «открыть точный фрагмент отчёта».<br>3. Не переходи дальше, пока не можешь объяснить текущий кусочек своими словами.</div><div class="card green"><b>Важно:</b> сам академический отчёт не изменялся. Книжка — отдельный учебный слой поверх него.</div></section>
+<section class="sheet micro" id="lesson-1" data-chapter="Обложка: о чём эта работа">
+<div class="kicker">Урок 01 · фрагмент отчёта · строки 1–8</div>
+<h2>Обложка: о чём эта работа</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 1–8 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L1-L8">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ ## Национальный исследовательский университет ИТМО # ОТЧЁТ ПО КОМПЬЮТЕРНОМУ МОДЕЛИРОВАНИЮ ### 3 семестр · 2-й модуль # МОДЕЛИРОВАНИЕ ЗОННОЙ СТРУКТУРЫ ОДНОМЕРНОГО КРИСТАЛЛА В МОДЕЛИ КРОНИГА—ПЕННИ</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧩</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Это учебная работа по компьютерному моделированию. Мы будем изучать не настоящий кусочек металла под микроскопом, а простую математическую модель, которая помогает понять поведение электронов в повторяющейся структуре.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как макет города: он не сам город, но помогает разобраться, как тот устроен.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что мы изучаем: настоящий трёхмерный материал или упрощённую модель?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">1 / 88</span><div><a href="#lesson-1">← назад</a>　<a href="#lesson-2">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-2" data-chapter="Аннотация: короткий пересказ всей истории">
+<div class="kicker">Урок 02 · фрагмент отчёта · строки 18–22</div>
+<h2>Аннотация: короткий пересказ всей истории</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 18–22 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L18-L22">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>Аннотация В работе исследуется зонная структура одномерного периодического кристалла в модели Кронига—Пенни. Потенциальная энергия представлена бесконечной последовательностью прямоугольных ям и барьеров. На основе стационарного уравнения Шрёдингера получено дисперсионное соотношение через матрицу переноса одной элементарной ячейки и условие Блоха. Численное решение исходного дифференциального уравнения реализовано м</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🏠</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Аннотация — это очень короткий рассказ о работе. Здесь заранее сказано: есть повторяющиеся ямы и барьеры, есть уравнение Шрёдингера, есть матрицы переноса, а компьютер проверяет результат другим способом.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как описание мультфильма на задней стороне коробки: сюжет понятен до просмотра.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зачем нужна аннотация?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">2 / 88</span><div><a href="#lesson-1">← назад</a>　<a href="#lesson-3">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-3" data-chapter="Содержание: карта путешествия">
+<div class="kicker">Урок 03 · фрагмент отчёта · строки 24–39</div>
+<h2>Содержание: карта путешествия</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 24–39 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L24-L39">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>Содержание 1. Введение и постановка задачи 2. Физический смысл модели 3. Теоретические основы 4. Получение дисперсионного соотношения 5. Численный алгоритм 6. Параметры моделирования 7. Результаты моделирования 8. Анализ предельных случаев 9. Проверка точности и устойчивости 10. Сопоставление с реальными кристаллами и ограничения модели 11. Обсуждение результатов 12. Заключение 13. Список литературы 14. Приложение: с</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🌊</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Содержание — карта отчёта. Оно показывает, в каком порядке автор объясняет задачу: сначала смысл, потом физика и математика, затем программа, результаты и выводы.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как оглавление в большой книге или карта уровней в игре.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Где искать результаты — в теории или в разделе 7?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">3 / 88</span><div><a href="#lesson-2">← назад</a>　<a href="#lesson-4">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-4" data-chapter="Раздел 1. Введение">
+<div class="kicker">Урок 04 · фрагмент отчёта · строки 41–42</div>
+<h2>Раздел 1. Введение</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 41–42 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L41-L42">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>1. Введение и постановка задачи</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🪜</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Введение отвечает на вопрос: зачем вообще понадобилось это исследование. Мы хотим понять, почему у электронов в кристалле бывают разрешённые и запрещённые энергии.</p>
+<div class="analogy"><b>Картинка в голове:</b> Перед сборкой конструктора сначала объясняют, что мы собираемся построить.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какой вопрос открывает введение?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">4 / 88</span><div><a href="#lesson-3">← назад</a>　<a href="#lesson-5">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-5" data-chapter="Почему тема важна">
+<div class="kicker">Урок 05 · фрагмент отчёта · строки 43–48</div>
+<h2>Почему тема важна</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 43–48 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L43-L48">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>1.1. Актуальность Электрические свойства твёрдых тел во многом определяются тем, какие значения энергии могут иметь электроны внутри кристалла. В изолированном атоме электронные состояния соответствуют отдельным энергетическим уровням. В кристалле атомы расположены периодически, поэтому взаимодействие соседних атомов приводит к образованию энергетических зон. Модель Кронига—Пенни является простейшей математической мо</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🔎</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>У одного изолированного атома есть отдельные энергетические уровни. В кристалле атомы стоят рядом и влияют друг на друга. Из-за этого отдельные уровни могут превратиться в целые полосы энергий.</p>
+<div class="analogy"><b>Картинка в голове:</b> Один музыкант играет одну ноту, а большой оркестр создаёт целую картину звуков.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что меняется, когда атомов много и они рядом?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">5 / 88</span><div><a href="#lesson-4">← назад</a>　<a href="#lesson-6">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-6" data-chapter="Цель работы">
+<div class="kicker">Урок 06 · фрагмент отчёта · строки 49–52</div>
+<h2>Цель работы</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 49–52 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L49-L52">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>1.2. Цель работы Промоделировать зонную структуру одномерного кристалла на основании модели Кронига—Пенни и проанализировать изменение ширины запрещённых зон при переходе от свободного электрона к электрону, локализованному в отдельной потенциальной яме, включая промежуточные значения параметров.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🎨</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Цель — промоделировать энергетические зоны и посмотреть, как они меняются, когда мы поднимаем или опускаем барьер между соседними ямами.</p>
+<div class="analogy"><b>Картинка в голове:</b> Цель прогулки — дойти до маяка; повороты и шаги — это задачи.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что является главным изменяемым параметром?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">6 / 88</span><div><a href="#lesson-5">← назад</a>　<a href="#lesson-7">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-7" data-chapter="Девять задач: план действий">
+<div class="kicker">Урок 07 · фрагмент отчёта · строки 53–64</div>
+<h2>Девять задач: план действий</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 53–64 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L53-L64">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>1.3. Задачи 1. Записать стационарное уравнение Шрёдингера для периодического прямоугольного потенциала. 2. Получить решения уравнения внутри ямы и барьера. 3. Построить матрицу переноса через одну элементарную ячейку. 4. Получить дисперсионное соотношение из теоремы Блоха. 5. Реализовать численное интегрирование уравнения методом RK4. 6. Найти границы разрешённых зон и запрещённых промежутков. 7. Исследовать влияние </div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🚪</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Задачи — это маленькие дела, из которых складывается цель: записать уравнение, найти решения на участках, связать их, вычислить зоны, сравнить разные барьеры и проверить точность.</p>
+<div class="analogy"><b>Картинка в голове:</b> Чтобы испечь пирог, нужно отдельно подготовить тесто, начинку и духовку.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Почему цель и задачи — не одно и то же?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">7 / 88</span><div><a href="#lesson-6">← назад</a>　<a href="#lesson-8">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-8" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 08 · фрагмент отчёта · строки 53–64</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 53–64 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L53-L64">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>1.3. Задачи 1. Записать стационарное уравнение Шрёдингера для периодического прямоугольного потенциала. 2. Получить решения уравнения внутри ямы и барьера. 3. Построить матрицу переноса через одну элементарную ячейку. 4. Получить дисперсионное соотношение из теоремы Блоха. 5. Реализовать численное интегрирование уравнения методом RK4. 6. Найти границы разрешённых зон и запрещённых промежутков. 7. Исследовать влияние </div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧸</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">8 / 88</span><div><a href="#lesson-7">← назад</a>　<a href="#lesson-9">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-9" data-chapter="Исходная постановка: задаём правила">
+<div class="kicker">Урок 09 · фрагмент отчёта · строки 65–79</div>
+<h2>Исходная постановка: задаём правила</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 65–79 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L65-L79">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>1.4. Исходная постановка Согласно заданию второго модуля, потенциал имеет вид V(x)= 0, &amp; nc &lt; x &lt; nc+a,\\ U, &amp; nc+a &lt; x &lt; (n+1)c, n=0,1,2, Здесь a — ширина ямы, c — период решётки, b=c−a — ширина барьера, U — высота барьера. Потенциал повторяется через период: V(x+c)=V(x).</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">📏</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Здесь задаётся потенциал V(x): на одном участке он равен нулю, на другом — U. Буква n нумерует повторяющиеся ячейки. Поэтому рисунок повторяется в обе стороны бесконечно.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как узор на обоях: один кусочек повторяется снова и снова.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что означает равенство V(x+c)=V(x)?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">9 / 88</span><div><a href="#lesson-8">← назад</a>　<a href="#lesson-10">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-10" data-chapter="Раздел 2. Физический смысл">
+<div class="kicker">Урок 10 · фрагмент отчёта · строки 80–81</div>
+<h2>Раздел 2. Физический смысл</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 80–81 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L80-L81">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>2. Физический смысл модели</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">💡</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Теперь отчёт перестаёт быть только списком формул и объясняет, что означают нарисованные участки и почему они вообще нужны.</p>
+<div class="analogy"><b>Картинка в голове:</b> Перед правилами настольной игры полезно посмотреть на игровое поле.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что объясняет физический смысл модели?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">10 / 88</span><div><a href="#lesson-9">← назад</a>　<a href="#lesson-11">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-11" data-chapter="Что именно моделируется">
+<div class="kicker">Урок 11 · фрагмент отчёта · строки 82–87</div>
+<h2>Что именно моделируется</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 82–87 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L82-L87">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>2.1. Что именно моделируется Рассматривается одномерная цепочка одинаковых ячеек. Каждая ячейка состоит из двух участков: области с нулевой потенциальной энергией и области с повышенной потенциальной энергией. Слово «яма» обозначает низкий участок потенциального профиля, а «барьер» — высокий участок. Это не геометрические углубления в материале, а способ изобразить потенциальную энергию электрона. Параметры ячейки св</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🛝</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Одна ячейка состоит из низкого участка и высокого. Низкий участок называют ямой, высокий — барьером. Это уровни потенциальной энергии, а не ямы в земле и не настоящие стены.</p>
+<div class="analogy"><b>Картинка в голове:</b> Представь повторяющуюся дорогу с низкой и высокой ступеньками.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Яма — это геометрическая дырка или низкая энергия?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">11 / 88</span><div><a href="#lesson-10">← назад</a>　<a href="#lesson-12">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-12" data-chapter="Рисунок 1: потенциальный профиль">
+<div class="kicker">Урок 12 · фрагмент отчёта · строки 88–97</div>
+<h2>Рисунок 1: потенциальный профиль</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 88–97 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L88-L97">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>c=a+b. Поскольку каждая ячейка идентична предыдущей, модель описывает бесконечную периодическую структуру. Рисунок 1 — Периодический потенциальный профиль. [рисунок отчёта]</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧱</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>График показывает, как меняется потенциальная энергия вдоль координаты x. Синие/низкие участки — V=0, высокие участки — V=U. Длина одного полного повтора — c.</p>
+<div class="analogy"><b>Картинка в голове:</b> Это профиль холмистой дорожки, только высота означает энергию, а не высоту над морем.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что на вертикальной оси такого рисунка?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">12 / 88</span><div><a href="#lesson-11">← назад</a>　<a href="#lesson-13">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-13" data-chapter="Электрон и волновая функция">
+<div class="kicker">Урок 13 · фрагмент отчёта · строки 98–103</div>
+<h2>Электрон и волновая функция</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 98–103 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L98-L103">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>2.2. Электрон и волновая функция В квантовой механике состояние электрона описывается волновой функцией ψ(x). Она не является обычной траекторией частицы. Квадрат модуля волновой функции связан с вероятностью обнаружить электрон вблизи координаты x. В данной работе требуется найти не конкретную траекторию электрона, а допустимые энергетические состояния в периодической структуре.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧩</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Электрон — частица. Но в квантовой физике мы не рисуем его точную дорожку. Его состояние описывается волновой функцией ψ(x). Квадрат её модуля связан с вероятностью обнаружения.</p>
+<div class="analogy"><b>Картинка в голове:</b> Не маршрут курьера, а карта мест, где его вероятнее встретить.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> ψ(x) — это точная траектория электрона?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">13 / 88</span><div><a href="#lesson-12">← назад</a>　<a href="#lesson-14">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-14" data-chapter="Откуда берутся энергетические зоны">
+<div class="kicker">Урок 14 · фрагмент отчёта · строки 104–109</div>
+<h2>Откуда берутся энергетические зоны</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 104–109 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L104-L109">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>2.3. Почему возникают энергетические зоны Для одной изолированной ямы существуют отдельные допустимые энергетические уровни. Если расположить много одинаковых ям рядом и оставить между ними конечные барьеры, волновая функция может проникать через барьеры. Соседние ямы оказываются связаны, а отдельные уровни расширяются в энергетические зоны. При увеличении высоты барьера проникновение волновой функции уменьшается. Св</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🏠</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>У одной ямы есть отдельные уровни. Если ям много, а барьеры конечные, волна может проникать через барьеры. Соседние ямы связываются, а уровни расширяются в полосы — зоны.</p>
+<div class="analogy"><b>Картинка в голове:</b> Один колодец — отдельное место; ряд связанных колодцев образует общую систему.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что помогает соседним ямам взаимодействовать?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">14 / 88</span><div><a href="#lesson-13">← назад</a>　<a href="#lesson-15">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-15" data-chapter="Раздел 3. Теоретические основы">
+<div class="kicker">Урок 15 · фрагмент отчёта · строки 110–111</div>
+<h2>Раздел 3. Теоретические основы</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 110–111 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L110-L111">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3. Теоретические основы</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🌊</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Теория — это набор правил и уравнений, на которых строится расчёт. Сейчас мы разберём уравнение отдельно для каждого участка.</p>
+<div class="analogy"><b>Картинка в голове:</b> Сначала изучаем правила игры, а потом запускаем партию.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зачем перед программой нужна теория?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">15 / 88</span><div><a href="#lesson-14">← назад</a>　<a href="#lesson-16">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-16" data-chapter="Уравнение Шрёдингера: главная инструкция">
+<div class="kicker">Урок 16 · фрагмент отчёта · строки 112–124</div>
+<h2>Уравнение Шрёдингера: главная инструкция</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 112–124 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L112-L124">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3.1. Стационарное уравнение Шрёдингера Для нерелятивистского электрона постоянной массы m стационарное уравнение имеет вид -^22md^2dx^2+V(x)=E. 1 Здесь ψ(x) — волновая функция; E — полная энергия состояния; V(x) — потенциальная энергия; m — масса электрона; ħ — приведённая постоянная Планка. Первое слагаемое описывает кинетическую часть энергии, второе — потенциальную. Уравнение связывает форму волновой функции с эне</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🪜</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Уравнение Шрёдингера связывает энергию электрона, потенциальную энергию и форму волновой функции. В нём есть вторая производная ψ: она описывает, как изгибается волна.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как правило, которое говорит: при таких условиях волна должна изгибаться вот так.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какие три главные величины связывает уравнение?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">16 / 88</span><div><a href="#lesson-15">← назад</a>　<a href="#lesson-17">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-17" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 17 · фрагмент отчёта · строки 112–124</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 112–124 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L112-L124">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3.1. Стационарное уравнение Шрёдингера Для нерелятивистского электрона постоянной массы m стационарное уравнение имеет вид -^22md^2dx^2+V(x)=E. 1 Здесь ψ(x) — волновая функция; E — полная энергия состояния; V(x) — потенциальная энергия; m — масса электрона; ħ — приведённая постоянная Планка. Первое слагаемое описывает кинетическую часть энергии, второе — потенциальную. Уравнение связывает форму волновой функции с эне</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🔎</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">17 / 88</span><div><a href="#lesson-16">← назад</a>　<a href="#lesson-18">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-18" data-chapter="Начинаем с ямы">
+<div class="kicker">Урок 18 · фрагмент отчёта · строки 125–134</div>
+<h2>Начинаем с ямы</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 125–134 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L125-L134">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3.2. Решение внутри ямы Внутри ямы V(x)=0. Уравнение (1) принимает вид -^22m&#39;&#39;=E. Переносим всё в одну сторону и делим на коэффициент:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🎨</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Внутри ямы V=0. Поэтому потенциальная часть исчезает из уравнения, и остаётся уравнение для колебательной волны.</p>
+<div class="analogy"><b>Картинка в голове:</b> На ровном участке волна может спокойно идти вверх-вниз.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Чему равен потенциал внутри ямы в этой модели?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">18 / 88</span><div><a href="#lesson-17">← назад</a>　<a href="#lesson-19">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-19" data-chapter="Переход к удобной записи">
+<div class="kicker">Урок 19 · фрагмент отчёта · строки 135–140</div>
+<h2>Переход к удобной записи</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 135–140 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L135-L140">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>&#39;&#39;+2mE^2=0. Введём обозначение</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🚪</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Мы переносим слагаемые и делим на коэффициент, чтобы получить стандартный вид ψ&#39;&#39;+q²ψ=0. Это не новое физическое правило, а аккуратная перестановка частей одного уравнения.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как разложить сложную сумму по полочкам, чтобы стало видно знакомый узор.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что означает двойной штрих у ψ?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">19 / 88</span><div><a href="#lesson-18">← назад</a>　<a href="#lesson-20">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-20" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 20 · фрагмент отчёта · строки 135–140</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 135–140 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L135-L140">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>&#39;&#39;+2mE^2=0. Введём обозначение</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧸</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">20 / 88</span><div><a href="#lesson-19">← назад</a>　<a href="#lesson-21">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-21" data-chapter="Что такое q">
+<div class="kicker">Урок 21 · фрагмент отчёта · строки 141–146</div>
+<h2>Что такое q</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 141–146 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L141-L146">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>q=2mE. Тогда</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">📏</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>q — это короткое имя для выражения с массой электрона, энергией и постоянной Планка. Вместо длинной дроби мы используем одну букву.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как назвать длинное имя человека коротким прозвищем, чтобы не повторять его целиком.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зависит ли q от энергии E?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">21 / 88</span><div><a href="#lesson-20">← назад</a>　<a href="#lesson-22">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-22" data-chapter="Решение в яме: синус и косинус">
+<div class="kicker">Урок 22 · фрагмент отчёта · строки 147–160</div>
+<h2>Решение в яме: синус и косинус</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 147–160 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L147-L160">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>&#39;&#39;+q^2=0, 2 а общее решение: _w(x)=A(qx)+B(qx). 3 Это колебательное решение. Параметр q определяет пространственную частоту волны.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">💡</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>В яме волна складывается из косинуса и синуса. A и B — коэффициенты: они определяют, насколько сильно присутствует каждая часть.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как смешать две краски в разных пропорциях: рисунок меняется, но палитра та же.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что задают коэффициенты A и B?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">22 / 88</span><div><a href="#lesson-21">← назад</a>　<a href="#lesson-23">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-23" data-chapter="Теперь переходим в барьер">
+<div class="kicker">Урок 23 · фрагмент отчёта · строки 161–164</div>
+<h2>Теперь переходим в барьер</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 161–164 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L161-L164">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3.3. Решение внутри барьера при E&lt;U В барьере V(x)=U. Подстановка в (1):</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🛝</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>В барьере потенциал выше. Если энергии электрона E не хватает до высоты U, то E&lt;U. Это отдельный режим, и уравнение меняет вид.</p>
+<div class="analogy"><b>Картинка в голове:</b> Чтобы подняться на высокий склон, энергии может не хватить.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что означает условие E&lt;U?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">23 / 88</span><div><a href="#lesson-22">← назад</a>　<a href="#lesson-24">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-24" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 24 · фрагмент отчёта · строки 161–164</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 161–164 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L161-L164">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3.3. Решение внутри барьера при E&lt;U В барьере V(x)=U. Подстановка в (1):</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧱</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">24 / 88</span><div><a href="#lesson-23">← назад</a>　<a href="#lesson-25">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-25" data-chapter="Разность U−E">
+<div class="kicker">Урок 25 · фрагмент отчёта · строки 165–176</div>
+<h2>Разность U−E</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 165–176 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L165-L176">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>-^22m&#39;&#39;+U=E. Переносим потенциальный член вправо: -^22m&#39;&#39;=(E-U). При E&lt;U величина U−E положительна. Введём</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧩</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Если U больше E, число U−E положительно. Из него строят параметр κ (каппа), который помогает записать решение внутри барьера.</p>
+<div class="analogy"><b>Картинка в голове:</b> Чем выше ступенька относительно нашего уровня, тем заметнее затухание волны.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Почему под корнем стоит U−E, а не E−U?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">25 / 88</span><div><a href="#lesson-24">← назад</a>　<a href="#lesson-26">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-26" data-chapter="В барьере волна затухает">
+<div class="kicker">Урок 26 · фрагмент отчёта · строки 177–196</div>
+<h2>В барьере волна затухает</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 177–196 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L177-L196">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>=2m(U-E). Получаем &#39;&#39;-^2=0, 4 с решением _b(x)=C( x)+D( x). 5 Гиперболические функции описывают экспоненциальное изменение амплитуды. Волна затухает в барьере, но при конечной высоте барьера не исчезает мгновенно. Это соответствует туннельному проникновению.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🏠</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Вместо синуса и косинуса появляются гиперболические функции. Важная идея: волна внутри конечного барьера затухает, но не обязана исчезнуть мгновенно.</p>
+<div class="analogy"><b>Картинка в голове:</b> Фонарик за матовым стеклом становится тусклее, но свет не обрывается сразу.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что означает затухание?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">26 / 88</span><div><a href="#lesson-25">← назад</a>　<a href="#lesson-27">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-27" data-chapter="Если энергия выше барьера">
+<div class="kicker">Урок 27 · фрагмент отчёта · строки 197–200</div>
+<h2>Если энергия выше барьера</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 197–200 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L197-L200">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3.4. Решение внутри барьера при E&gt;U Если E&gt;U, разность E−U положительна. Вводится</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🌊</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Когда E&gt;U, электрону хватает энергии выше уровня барьера. Внутри барьера снова получаются колебания, а не затухание.</p>
+<div class="analogy"><b>Картинка в голове:</b> Теперь ступенька ниже нашего уровня, поэтому волна снова может колебаться.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какой режим рассматриваем при E&gt;U?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">27 / 88</span><div><a href="#lesson-26">← назад</a>　<a href="#lesson-28">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-28" data-chapter="Параметр p для высокого режима">
+<div class="kicker">Урок 28 · фрагмент отчёта · строки 201–213</div>
+<h2>Параметр p для высокого режима</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 201–213 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L201-L213">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>p=2m(E-U). Уравнение снова имеет колебательный вид: &#39;&#39;+p^2=0. 6 Таким образом, программная реализация учитывает два режима: E&lt;U и E&gt;U, а также непрерывный переход при E=U.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🪜</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>p — волновое число внутри барьера, когда E&gt;U. Его формула похожа на q, но учитывает разность E−U.</p>
+<div class="analogy"><b>Картинка в голове:</b> Это как отдельная линейка для измерения волн на другом участке дороги.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Чем p отличается от q по смыслу?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">28 / 88</span><div><a href="#lesson-27">← назад</a>　<a href="#lesson-29">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-29" data-chapter="Что происходит на границе">
+<div class="kicker">Урок 29 · фрагмент отчёта · строки 214–225</div>
+<h2>Что происходит на границе</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 214–225 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L214-L225">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3.5. Условия на границах На границе двух участков с конечным скачком потенциала и одинаковой массой волновая функция и её первая производная непрерывны: _1(x_0)=_2(x_0), &#39;_1(x_0)=&#39;_2(x_0). 7 Это позволяет однозначно связать коэффициенты решения в яме и барьере.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🔎</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>На границе ямы и барьера волновая функция и её первая производная должны совпадать с обеих сторон. Иначе волна имела бы необъяснимый скачок.</p>
+<div class="analogy"><b>Картинка в голове:</b> Дорожка не должна внезапно телепортироваться в другую точку на стыке двух покрытий.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какие две величины непрерывны на границе?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">29 / 88</span><div><a href="#lesson-28">← назад</a>　<a href="#lesson-30">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-30" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 30 · фрагмент отчёта · строки 214–225</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 214–225 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L214-L225">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>3.5. Условия на границах На границе двух участков с конечным скачком потенциала и одинаковой массой волновая функция и её первая производная непрерывны: _1(x_0)=_2(x_0), &#39;_1(x_0)=&#39;_2(x_0). 7 Это позволяет однозначно связать коэффициенты решения в яме и барьере.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🎨</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">30 / 88</span><div><a href="#lesson-29">← назад</a>　<a href="#lesson-31">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-31" data-chapter="Раздел 4. Получаем главное соотношение">
+<div class="kicker">Урок 31 · фрагмент отчёта · строки 226–227</div>
+<h2>Раздел 4. Получаем главное соотношение</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 226–227 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L226-L227">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>4. Получение дисперсионного соотношения</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🚪</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Теперь надо связать два участка в одну ячейку, а затем использовать повторяемость всего кристалла. Так мы получим формулу, которая позволяет отличать разрешённые энергии от запрещённых.</p>
+<div class="analogy"><b>Картинка в голове:</b> Собираем две детали конструктора в один блок, а потом повторяем его.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что нужно получить в этом разделе?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">31 / 88</span><div><a href="#lesson-30">← назад</a>　<a href="#lesson-32">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-32" data-chapter="Вектор состояния: два числа вместо целой волны">
+<div class="kicker">Урок 32 · фрагмент отчёта · строки 228–239</div>
+<h2>Вектор состояния: два числа вместо целой волны</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 228–239 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L228-L239">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>4.1. Вектор состояния Для переноса решения удобно объединить функцию и её производную в вектор: y(x)= (x)\\&#39;(x). 8 Матрица переноса связывает значения этого вектора в начале и конце участка.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧸</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Вместо того чтобы каждый раз записывать всю функцию, мы следим за двумя числами в одной точке: значением ψ и её наклоном ψ&#39;. Это пара чисел — вектор состояния.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как карточка игрока: рост и скорость вместо длинной биографии.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что лежит в векторе состояния?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">32 / 88</span><div><a href="#lesson-31">← назад</a>　<a href="#lesson-33">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-33" data-chapter="Матрица ямы">
+<div class="kicker">Урок 33 · фрагмент отчёта · строки 240–254</div>
+<h2>Матрица ямы</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 240–254 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L240-L254">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>4.2. Матрица переноса ямы Для участка длины a, где потенциал равен нулю, решение (3) приводит к матрице M_w= (qa)&amp;(qa)q\\ -q(qa)&amp;(qa) . 9 Она переводит состояние волны через всю яму: y(a)=M_w y(0).</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">📏</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Матрица M_w — это таблица чисел, которая переносит состояние волны от начала ямы к её концу. В ней есть cos(qa) и sin(qa), потому что внутри ямы волна колеблется.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как инструкция: на входе два числа, умножили на таблицу — получили два числа на выходе.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что делает матрица переноса?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">33 / 88</span><div><a href="#lesson-32">← назад</a>　<a href="#lesson-34">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-34" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 34 · фрагмент отчёта · строки 240–254</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 240–254 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L240-L254">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>4.2. Матрица переноса ямы Для участка длины a, где потенциал равен нулю, решение (3) приводит к матрице M_w= (qa)&amp;(qa)q\\ -q(qa)&amp;(qa) . 9 Она переводит состояние волны через всю яму: y(a)=M_w y(0).</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">💡</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">34 / 88</span><div><a href="#lesson-33">← назад</a>　<a href="#lesson-35">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-35" data-chapter="Матрица барьера">
+<div class="kicker">Урок 35 · фрагмент отчёта · строки 255–267</div>
+<h2>Матрица барьера</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 255–267 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L255-L267">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>4.3. Матрица переноса барьера Для E&lt;U аналогично получаем M_b= ( b)&amp;( b)\\ ( b)&amp;( b) . 10</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🛝</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Матрица M_b переносит состояние через барьер. Для E&lt;U в ней стоят cosh и sinh — гиперболические функции, потому что волна затухает.</p>
+<div class="analogy"><b>Картинка в голове:</b> Это второй участок маршрута со своей инструкцией переноса.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Почему матрица барьера отличается от матрицы ямы?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">35 / 88</span><div><a href="#lesson-34">← назад</a>　<a href="#lesson-36">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-36" data-chapter="Собираем матрицу одной ячейки">
+<div class="kicker">Урок 36 · фрагмент отчёта · строки 268–278</div>
+<h2>Собираем матрицу одной ячейки</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 268–278 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L268-L278">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>4.4. Матрица одной ячейки Сначала волна проходит яму, затем барьер. Поэтому матрица полной ячейки равна M=M_bM_w. 11 Для обеих матриц определитель равен единице:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧱</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Волна сначала проходит яму, затем барьер. Поэтому сначала применяется матрица ямы, а затем матрица барьера: M=M_b M_w. Порядок умножения важен.</p>
+<div class="analogy"><b>Картинка в голове:</b> Сначала надеть носки, потом обувь. Если поменять порядок действий, получится другое.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Почему порядок матриц связан с порядком участков?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">36 / 88</span><div><a href="#lesson-35">← назад</a>　<a href="#lesson-37">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-37" data-chapter="Определитель матрицы равен единице">
+<div class="kicker">Урок 37 · фрагмент отчёта · строки 279–283</div>
+<h2>Определитель матрицы равен единице</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 279–283 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L279-L283">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>M_w= M_b=1, M=1. 12</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧩</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Определитель — особое число, которое вычисляют из квадратной таблицы. В этой модели он равен единице для матриц участков и всей ячейки. Это полезная проверка свойств переноса.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как контрольная сумма у посылки: помогает проверить, что упаковка не испортилась.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какое значение имеет det M?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">37 / 88</span><div><a href="#lesson-36">← назад</a>　<a href="#lesson-38">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-38" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 38 · фрагмент отчёта · строки 279–283</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 279–283 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L279-L283">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>M_w= M_b=1, M=1. 12</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🏠</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">38 / 88</span><div><a href="#lesson-37">← назад</a>　<a href="#lesson-39">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-39" data-chapter="Условие Блоха: волна узнаёт повтор">
+<div class="kicker">Урок 39 · фрагмент отчёта · строки 284–296</div>
+<h2>Условие Блоха: волна узнаёт повтор</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 284–296 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L284-L296">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>4.5. Условие Блоха Поскольку потенциал повторяется через период c, решение удовлетворяет условию Блоха: (x+c)=e^ikc(x). 13 Здесь k — волновое число Блоха, характеризующее изменение фазы волны от ячейки к ячейке. Собственные значения матрицы одной ячейки равны e^ikc и e^-ikc. Их сумма равна следу матрицы:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🌊</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Кристалл повторяется через расстояние c. Условие Блоха говорит: после одного периода форма волны связана с исходной умножением на фазовый множитель e^(ikc).</p>
+<div class="analogy"><b>Картинка в голове:</b> Как пройти один и тот же узор на паркете: рисунок тот же, но волна может сдвинуться по фазе.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что означает c в условии Блоха?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">39 / 88</span><div><a href="#lesson-38">← назад</a>　<a href="#lesson-40">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-40" data-chapter="Что такое волновое число k">
+<div class="kicker">Урок 40 · фрагмент отчёта · строки 297–309</div>
+<h2>Что такое волновое число k</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 297–309 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L297-L309">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>TrM=e^ikc+e^-ikc=2(kc). Введём дискриминант F(E)=12TrM. 14 Получаем основное дисперсионное соотношение:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🪜</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>k показывает, как быстро меняется фаза волны при движении по кристаллу. Чем оно больше, тем быстрее меняется фаза на расстоянии.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как число делений на линейке, показывающее частоту повторения узора.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что описывает k?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">40 / 88</span><div><a href="#lesson-39">← назад</a>　<a href="#lesson-41">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-41" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 41 · фрагмент отчёта · строки 297–309</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 297–309 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L297-L309">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>TrM=e^ikc+e^-ikc=2(kc). Введём дискриминант F(E)=12TrM. 14 Получаем основное дисперсионное соотношение:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🔎</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">41 / 88</span><div><a href="#lesson-40">← назад</a>　<a href="#lesson-42">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-42" data-chapter="От Блоха к следу матрицы">
+<div class="kicker">Урок 42 · фрагмент отчёта · строки 310–326</div>
+<h2>От Блоха к следу матрицы</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 310–326 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L310-L326">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>F(E)=(kc). 15 Для E&lt;U раскрытие произведения матриц даёт F(E)= (qa)( b) +^2-q^22q (qa)( b). 16 Для E&gt;U:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🎨</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Собственные значения матрицы одной ячейки равны e^(ikc) и e^(−ikc). Их сумма равна следу матрицы. След — это сумма элементов главной диагонали.</p>
+<div class="analogy"><b>Картинка в голове:</b> Две встречные стрелки складываются в одну общую характеристику.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что такое след матрицы?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">42 / 88</span><div><a href="#lesson-41">← назад</a>　<a href="#lesson-43">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-43" data-chapter="Дискриминант F(E)">
+<div class="kicker">Урок 43 · фрагмент отчёта · строки 327–340</div>
+<h2>Дискриминант F(E)</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 327–340 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L327-L340">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>F(E)= (qa)(pb) -q^2+p^22qp (qa)(pb). 17 В точке E=U используется непрерывный предел формул (16) и (17). ## 4.6. Критерий разрешённых зон Косинус вещественного аргумента всегда лежит между −1 и +1. Из (15) следует:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🚪</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Половину следа матрицы называют дискриминантом F(E). Это число зависит от энергии. Программа вычисляет его, чтобы проверить, разрешена ли выбранная энергия.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как оценка на входе: по одному числу решаем, проходит ли энергия проверку.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> От чего зависит F(E)?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">43 / 88</span><div><a href="#lesson-42">← назад</a>　<a href="#lesson-44">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-44" data-chapter="Главное условие: от −1 до +1">
+<div class="kicker">Урок 44 · фрагмент отчёта · строки 341–349</div>
+<h2>Главное условие: от −1 до +1</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 341–349 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L341-L349">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>|F(E)|1. 18 Если условие выполняется, существует вещественное k, и энергия относится к разрешённой зоне. Если |F(E)|&gt;1, вещественного k нет, и энергия находится в запрещённом промежутке. Рисунок 2 — Дискриминант и коридор разрешённых значений.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧸</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Поскольку косинус вещественного числа не может быть больше 1 или меньше −1, разрешённые энергии удовлетворяют |F(E)|≤1. Это главный фильтр всей модели.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как турникет с коридором: число внутри — проходи, за пределами — нельзя.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Подходит ли F(E)=−0,7?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">44 / 88</span><div><a href="#lesson-43">← назад</a>　<a href="#lesson-45">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-45" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 45 · фрагмент отчёта · строки 341–349</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 341–349 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L341-L349">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>|F(E)|1. 18 Если условие выполняется, существует вещественное k, и энергия относится к разрешённой зоне. Если |F(E)|&gt;1, вещественного k нет, и энергия находится в запрещённом промежутке. Рисунок 2 — Дискриминант и коридор разрешённых значений.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">📏</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">45 / 88</span><div><a href="#lesson-44">← назад</a>　<a href="#lesson-46">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-46" data-chapter="Рисунок 2: читаем дискриминант">
+<div class="kicker">Урок 46 · фрагмент отчёта · строки 350–360</div>
+<h2>Рисунок 2: читаем дискриминант</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 350–360 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L350-L360">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>[рисунок отчёта] Границы зон определяются корнями двух уравнений: F(E)=+1, F(E)=-1. 19 Таким образом, поиск зон сводится к отысканию корней функций одной переменной.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">💡</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>На графике F(E) сравнивают с горизонтальными уровнями +1 и −1. Когда кривая между ними, энергия разрешена. Когда выходит наружу, появляется запрещённый промежуток.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как мяч, который должен оставаться между двумя бортиками.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что означает выход кривой за коридор?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">46 / 88</span><div><a href="#lesson-45">← назад</a>　<a href="#lesson-47">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-47" data-chapter="Раздел 5. Численный алгоритм">
+<div class="kicker">Урок 47 · фрагмент отчёта · строки 361–362</div>
+<h2>Раздел 5. Численный алгоритм</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 361–362 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L361-L362">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>5. Численный алгоритм</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🛝</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Формула даёт правило, но для целого диапазона энергий нужно много вычислений. Поэтому мы поручаем компьютеру повторять одно и то же действие для множества чисел.</p>
+<div class="analogy"><b>Картинка в голове:</b> Один раз решить пример можно вручную, тысячу примеров удобнее поручить машине.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зачем нужен численный алгоритм?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">47 / 88</span><div><a href="#lesson-46">← назад</a>　<a href="#lesson-48">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-48" data-chapter="Зачем считать численно">
+<div class="kicker">Урок 48 · фрагмент отчёта · строки 363–368</div>
+<h2>Зачем считать численно</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 363–368 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L363-L368">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>5.1. Почему требуется численный метод Аналитические формулы описывают перенос решения через один прямоугольный участок. Для построения полной зонной картины необходимо определить множество энергий, удовлетворяющих условию (18), и найти границы всех интервалов. Для этого используется численный расчёт. Дополнительно исходное дифференциальное уравнение интегрируется независимо от аналитической матрицы переноса. Это позв</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧱</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Нужно просмотреть энергии от малых до больших, выделить интервалы, где условие выполняется, и найти их края. Дополнительно мы решаем исходное уравнение другим способом для независимой проверки.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как сканер, который медленно проверяет каждую страницу и отмечает нужные.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что именно нужно найти численно?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">48 / 88</span><div><a href="#lesson-47">← назад</a>　<a href="#lesson-49">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-49" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 49 · фрагмент отчёта · строки 363–368</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 363–368 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L363-L368">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>5.1. Почему требуется численный метод Аналитические формулы описывают перенос решения через один прямоугольный участок. Для построения полной зонной картины необходимо определить множество энергий, удовлетворяющих условию (18), и найти границы всех интервалов. Для этого используется численный расчёт. Дополнительно исходное дифференциальное уравнение интегрируется независимо от аналитической матрицы переноса. Это позв</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧩</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">49 / 88</span><div><a href="#lesson-48">← назад</a>　<a href="#lesson-50">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-50" data-chapter="Меняем координату">
+<div class="kicker">Урок 50 · фрагмент отчёта · строки 369–380</div>
+<h2>Меняем координату</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 369–380 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L369-L380">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>5.2. Приведение к системе первого порядка Введём безразмерную координату s=x/c и обозначим z=dψ/ds. Тогда уравнение Шрёдингера преобразуется к системе dds=z, dzds=(V-E), 20 где</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🏠</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Вводится безразмерная координата s=x/c и новая переменная z=dψ/ds. Это удобно для вычислений: координата измеряется долями периода, а не метрами.</p>
+<div class="analogy"><b>Картинка в голове:</b> Вместо сантиметров можно говорить: прошли четверть дорожки, половину, весь круг.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зачем делить x на c?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">50 / 88</span><div><a href="#lesson-49">← назад</a>　<a href="#lesson-51">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-51" data-chapter="Система первого порядка">
+<div class="kicker">Урок 51 · фрагмент отчёта · строки 381–398</div>
+<h2>Система первого порядка</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 381–398 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L381-L398">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>=2mc^2e^2. 21 Здесь e — элементарный заряд, используемый для согласования единиц: энергия в программе задаётся в электрон-вольтах, а физические константы — в СИ. Вектор состояния Y=(ψ,z)ᵀ. Для построения полной матрицы переноса интегрируются две независимые задачи с начальными условиями: Y^(1)(0)=1\\0, Y^(2)(0)=0\\1. 22 Конечные векторы становятся столбцами численной матрицы переноса.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🌊</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Одно уравнение второго порядка заменяют двумя уравнениями первого порядка. Первое говорит, как меняется ψ, второе — как меняется z. Так компьютеру удобнее шаг за шагом считать состояние.</p>
+<div class="analogy"><b>Картинка в голове:</b> Вместо одного длинного рецепта — две короткие инструкции.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какие две переменные считаем?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">51 / 88</span><div><a href="#lesson-50">← назад</a>　<a href="#lesson-52">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-52" data-chapter="RK4: четыре оценки за один шаг">
+<div class="kicker">Урок 52 · фрагмент отчёта · строки 399–417</div>
+<h2>RK4: четыре оценки за один шаг</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 399–417 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L399-L417">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>5.3. Метод Рунге—Кутты четвёртого порядка Для системы Y&#39;=f(s,Y) один шаг длины h рассчитывается по формулам K_1&amp;=f(s_n,Y_n),\\ K_2&amp;=f(s_n+h/2,Y_n+hK_1/2),\\ K_3&amp;=f(s_n+h/2,Y_n+hK_2/2),\\ K_4&amp;=f(s_n+h,Y_n+hK_3),\\ Y_n+1&amp;=Y_n+h6(K_1+2K_2+2K_3+K_4). 23 Смысл метода состоит в оценке наклона решения в начале шага, в двух промежуточных точках и в конце. Затем оценки объединяются с весами 1:2:2:1. Такая схема точнее простог</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🪜</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Метод Рунге—Кутты четвёртого порядка делает четыре оценки наклона: в начале, в двух промежуточных точках и в конце шага. Затем объединяет их с весами 1,2,2,1.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как оценить дорогу по четырём точкам, а не только по первому шагу.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Сколько оценок использует один шаг RK4?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">52 / 88</span><div><a href="#lesson-51">← назад</a>　<a href="#lesson-53">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-53" data-chapter="Поиск границ: общий рецепт">
+<div class="kicker">Урок 53 · фрагмент отчёта · строки 418–429</div>
+<h2>Поиск границ: общий рецепт</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 418–429 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L418-L429">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>5.4. Поиск границ зон 1. Создать сетку энергий от 0 до 10 эВ. 2. Для каждой энергии вычислить дискриминант F(E). 3. Найти участки, на которых |F(E)|≤1. 4. Обнаружить интервалы, где F(E)−1 или F(E)+1 меняет знак. 5. Уточнить положение границы методом бисекции. 6. Повторить процедуру для каждой высоты барьера. 7. Сохранить границы зон в CSV и полную сводку в JSON. Метод бисекции делит интервал пополам и оставляет ту по</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🔎</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Компьютер строит сетку энергий, вычисляет F(E), ищет места смены знака у F(E)−1 и F(E)+1, а затем уточняет границу бисекцией.</p>
+<div class="analogy"><b>Картинка в голове:</b> Сначала ищем район дома, затем сужаем поиск до конкретного подъезда.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какие два уровня ищут на границе зоны?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">53 / 88</span><div><a href="#lesson-52">← назад</a>　<a href="#lesson-54">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-54" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 54 · фрагмент отчёта · строки 418–429</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 418–429 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L418-L429">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>5.4. Поиск границ зон 1. Создать сетку энергий от 0 до 10 эВ. 2. Для каждой энергии вычислить дискриминант F(E). 3. Найти участки, на которых |F(E)|≤1. 4. Обнаружить интервалы, где F(E)−1 или F(E)+1 меняет знак. 5. Уточнить положение границы методом бисекции. 6. Повторить процедуру для каждой высоты барьера. 7. Сохранить границы зон в CSV и полную сводку в JSON. Метод бисекции делит интервал пополам и оставляет ту по</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🎨</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">54 / 88</span><div><a href="#lesson-53">← назад</a>　<a href="#lesson-55">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-55" data-chapter="Как восстановить E(k)">
+<div class="kicker">Урок 55 · фрагмент отчёта · строки 430–440</div>
+<h2>Как восстановить E(k)</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 430–440 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L430-L440">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>5.5. Восстановление зависимости E(k) Из дисперсионного соотношения (15): k=(F(E))c. 24 Эта формула позволяет восстановить зависимость энергии от волнового числа внутри каждой разрешённой зоны.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🚪</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Из F(E)=cos(kc) можно получить k для разрешённых энергий. Так строится зависимость энергии от волнового числа — дисперсионная кривая.</p>
+<div class="analogy"><b>Картинка в голове:</b> Это как перевести таблицу результатов в карту маршрутов.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что показывает E(k)?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">55 / 88</span><div><a href="#lesson-54">← назад</a>　<a href="#lesson-56">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-56" data-chapter="Раздел 6. Параметры моделирования">
+<div class="kicker">Урок 56 · фрагмент отчёта · строки 441–455</div>
+<h2>Раздел 6. Параметры моделирования</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 441–455 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L441-L455">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>6. Параметры моделирования Конкретный материал в задании не указан. Поэтому выбран учебный набор параметров, который позволяет исследовать предельные случаи и промежуточные режимы. Эти параметры не являются подгонкой под экспериментальный кристалл. | Параметр | Значение | Пояснение | |---|---:|---| | Период решётки c | 1,00 нм | Длина одной ячейки | | Ширина ямы a | 0,60 нм | 60 % периода | | Ширина барьера b=c−a | 0</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧸</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Параметры — это настройки эксперимента. Важно записать их явно, чтобы другой человек мог повторить расчёт и получить сопоставимые результаты.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как рецепт: без количества муки и температуры пирог не повторить.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зачем указывать параметры?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">56 / 88</span><div><a href="#lesson-55">← назад</a>　<a href="#lesson-57">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-57" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 57 · фрагмент отчёта · строки 441–455</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 441–455 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L441-L455">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>6. Параметры моделирования Конкретный материал в задании не указан. Поэтому выбран учебный набор параметров, который позволяет исследовать предельные случаи и промежуточные режимы. Эти параметры не являются подгонкой под экспериментальный кристалл. | Параметр | Значение | Пояснение | |---|---:|---| | Период решётки c | 1,00 нм | Длина одной ячейки | | Ширина ямы a | 0,60 нм | 60 % периода | | Ширина барьера b=c−a | 0</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">📏</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">57 / 88</span><div><a href="#lesson-56">← назад</a>　<a href="#lesson-58">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-58" data-chapter="Раздел 7. Результаты">
+<div class="kicker">Урок 58 · фрагмент отчёта · строки 456–457</div>
+<h2>Раздел 7. Результаты</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 456–457 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L456-L457">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7. Результаты моделирования</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">💡</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Теперь переходим от плана и формул к тому, что реально посчитала программа. В этом разделе важно отличать исходные настройки от полученных чисел.</p>
+<div class="analogy"><b>Картинка в голове:</b> Сначала готовили и измеряли, теперь смотрим, что получилось.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Где в отчёте находятся таблицы и графики?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">58 / 88</span><div><a href="#lesson-57">← назад</a>　<a href="#lesson-59">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-59" data-chapter="Результат 1: потенциальный профиль">
+<div class="kicker">Урок 59 · фрагмент отчёта · строки 458–461</div>
+<h2>Результат 1: потенциальный профиль</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 458–461 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L458-L461">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.1. Потенциальный профиль На рисунке 1 показан прямоугольный периодический потенциал при высоте барьера 5 эВ. Одна ячейка имеет длину 1 нм и состоит из участка ямы 0,60 нм и участка барьера 0,40 нм.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🛝</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Первый график показывает саму модель: чередование низкого и высокого уровня энергии. Это не ответ о зонах, а описание поля, в котором находится электрон.</p>
+<div class="analogy"><b>Картинка в голове:</b> Сначала нарисовали игровое поле, потом будем смотреть, как по нему движется волна.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что показывает потенциальный профиль?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">59 / 88</span><div><a href="#lesson-58">← назад</a>　<a href="#lesson-60">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-60" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 60 · фрагмент отчёта · строки 458–461</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 458–461 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L458-L461">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.1. Потенциальный профиль На рисунке 1 показан прямоугольный периодический потенциал при высоте барьера 5 эВ. Одна ячейка имеет длину 1 нм и состоит из участка ямы 0,60 нм и участка барьера 0,40 нм.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧱</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">60 / 88</span><div><a href="#lesson-59">← назад</a>　<a href="#lesson-61">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-61" data-chapter="Результат 2: дискриминант">
+<div class="kicker">Урок 61 · фрагмент отчёта · строки 462–465</div>
+<h2>Результат 2: дискриминант</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 462–465 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L462-L465">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.2. Дискриминант На рисунке 2 показана функция F(E) при U=5 эВ. Горизонтальная полоса между значениями −1 и +1 задаёт разрешённый диапазон дискриминанта. Пересечения кривой с уровнями +1 и −1 определяют края энергетических зон.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧩</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Второй график показывает F(E). По нему можно увидеть, при каких энергиях выполняется главный критерий разрешённой зоны.</p>
+<div class="analogy"><b>Картинка в голове:</b> Это индикатор, который меняется, когда мы крутим ручку энергии.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какой диапазон F(E) соответствует разрешённым энергиям?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">61 / 88</span><div><a href="#lesson-60">← назад</a>　<a href="#lesson-62">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-62" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 62 · фрагмент отчёта · строки 462–465</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 462–465 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L462-L465">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.2. Дискриминант На рисунке 2 показана функция F(E) при U=5 эВ. Горизонтальная полоса между значениями −1 и +1 задаёт разрешённый диапазон дискриминанта. Пересечения кривой с уровнями +1 и −1 определяют края энергетических зон.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🏠</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">62 / 88</span><div><a href="#lesson-61">← назад</a>　<a href="#lesson-63">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-63" data-chapter="Результат 3: зонная структура">
+<div class="kicker">Урок 63 · фрагмент отчёта · строки 466–473</div>
+<h2>Результат 3: зонная структура</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 466–473 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L466-L473">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.3. Зонная структура Рисунок 3 — Зонная структура E(k) при разных высотах барьера. [рисунок отчёта] При U=0 получается свободный электрон. При конечном U появляется чередование разрешённых и запрещённых интервалов. При увеличении барьера полосы сужаются.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🌊</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>На диаграмме разрешённые участки энергии выглядят как полосы. Сравнение нескольких высот U показывает, как барьер меняет эти полосы.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как цветные дорожки на шкале высоты: одни интервалы закрашены, другие оставлены пустыми.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что означает пустой промежуток между полосами?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">63 / 88</span><div><a href="#lesson-62">← назад</a>　<a href="#lesson-64">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-64" data-chapter="Границы первых зон">
+<div class="kicker">Урок 64 · фрагмент отчёта · строки 474–493</div>
+<h2>Границы первых зон</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 474–493 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L474-L493">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.4. Границы первых разрешённых зон Таблица 1 содержит границы первых трёх зон для нескольких высот барьера. Значения получены численным расчётом и округлены до четырёх знаков после запятой. Таблица 1 — Границы разрешённых зон. | U, эВ | Номер зоны | Нижняя граница, эВ | Верхняя граница, эВ | Ширина, эВ | |---:|---:|---:|---:|---:| | 2 | 1 | 0,4380 | 0,5181 | 0,0801 | | 2 | 2 | 1,5251 | 2,0015 | 0,4765 | | 2 | 3 | 2,</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🪜</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Граница зоны — число энергии, на котором заканчивается разрешённый интервал. В таблице важно смотреть на нижнюю и верхнюю границы и разность между ними — ширину зоны.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как отрезок линейки: начало, конец и длина между ними.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Как вычислить ширину зоны по двум границам?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">64 / 88</span><div><a href="#lesson-63">← назад</a>　<a href="#lesson-65">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-65" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 65 · фрагмент отчёта · строки 474–493</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 474–493 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L474-L493">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.4. Границы первых разрешённых зон Таблица 1 содержит границы первых трёх зон для нескольких высот барьера. Значения получены численным расчётом и округлены до четырёх знаков после запятой. Таблица 1 — Границы разрешённых зон. | U, эВ | Номер зоны | Нижняя граница, эВ | Верхняя граница, эВ | Ширина, эВ | |---:|---:|---:|---:|---:| | 2 | 1 | 0,4380 | 0,5181 | 0,0801 | | 2 | 2 | 1,5251 | 2,0015 | 0,4765 | | 2 | 3 | 2,</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🔎</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">65 / 88</span><div><a href="#lesson-64">← назад</a>　<a href="#lesson-66">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-66" data-chapter="Как U влияет на ширину зон">
+<div class="kicker">Урок 66 · фрагмент отчёта · строки 494–503</div>
+<h2>Как U влияет на ширину зон</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 494–503 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L494-L503">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.5. Изменение ширины зон при увеличении U Рисунок 4 — Ширина первых трёх разрешённых зон в зависимости от высоты барьера. [рисунок отчёта] Ширина первой разрешённой зоны уменьшается с 0,0801 эВ при U=2 эВ до 0,0142 эВ при U=5 эВ и 0,00182 эВ при U=10 эВ. Для второй зоны сужение составляет 0,4765; 0,1051 и 0,01306 эВ соответственно. Физически это объясняется уменьшением туннельного проникновения волновой функции чере</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🎨</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>При росте высоты барьера соседним ямам труднее обмениваться волновой амплитудой. Поэтому разрешённые зоны становятся уже, а запрещённые промежутки обычно заметнее.</p>
+<div class="analogy"><b>Картинка в голове:</b> Чем выше забор между дворами, тем сложнее перейти из одного двора в другой.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что происходит с шириной зон при росте U?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">66 / 88</span><div><a href="#lesson-65">← назад</a>　<a href="#lesson-67">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-67" data-chapter="Сравнение режимов на рисунке">
+<div class="kicker">Урок 67 · фрагмент отчёта · строки 504–511</div>
+<h2>Сравнение режимов на рисунке</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 504–511 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L504-L511">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.6. Сравнение предельных и промежуточных режимов Рисунок 5 — Переход от свободного электрона к изолированным ямам. [рисунок отчёта] При U=0 получается свободный электрон. При конечных значениях U существуют зоны конечной ширины. При очень большом U соседние ямы практически перестают взаимодействовать, и разрешённые зоны вырождаются в отдельные уровни.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🚪</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>График предельных случаев показывает, как меняется картина от свободного электрона до почти изолированных ям. Это мост между численными результатами и физическим смыслом.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как сравнить дорогу без заборов, с невысокими оградами и с непроходимыми стенами.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какие два крайних случая сравниваются?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">67 / 88</span><div><a href="#lesson-66">← назад</a>　<a href="#lesson-68">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-68" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 68 · фрагмент отчёта · строки 504–511</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 504–511 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L504-L511">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>7.6. Сравнение предельных и промежуточных режимов Рисунок 5 — Переход от свободного электрона к изолированным ямам. [рисунок отчёта] При U=0 получается свободный электрон. При конечных значениях U существуют зоны конечной ширины. При очень большом U соседние ямы практически перестают взаимодействовать, и разрешённые зоны вырождаются в отдельные уровни.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧸</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">68 / 88</span><div><a href="#lesson-67">← назад</a>　<a href="#lesson-69">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-69" data-chapter="Раздел 8. Предельные случаи">
+<div class="kicker">Урок 69 · фрагмент отчёта · строки 512–513</div>
+<h2>Раздел 8. Предельные случаи</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 512–513 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L512-L513">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>8. Анализ предельных случаев</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">📏</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Предельный случай — это мысленный эксперимент: что будет, если параметр сделать почти нулевым или очень большим.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как проверить игрушечную машинку сначала на идеально ровной дороге, затем у огромной стены.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зачем проверять крайние случаи?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">69 / 88</span><div><a href="#lesson-68">← назад</a>　<a href="#lesson-70">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-70" data-chapter="Предел U→0: барьер исчезает">
+<div class="kicker">Урок 70 · фрагмент отчёта · строки 514–526</div>
+<h2>Предел U→0: барьер исчезает</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 514–526 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L514-L526">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>8.1. Свободный электрон: U→0 При исчезновении барьера потенциал становится равным нулю на всей оси. Дисперсионное соотношение переходит в F(E)=(qc). 25 Поскольку для любого вещественного аргумента косинус находится в диапазоне от −1 до +1, условие разрешённости выполняется при любой E≥0. Следовательно, запрещённые зоны исчезают. Это аналитический результат, который согласуется с численным случаем U=0: в интервале 0–1</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">💡</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Если U стремится к нулю, высокий участок перестаёт отличаться от низкого. Потенциал становится ровным, электрон ведёт себя как свободный, а запрещённые промежутки исчезают.</p>
+<div class="analogy"><b>Картинка в голове:</b> Убрали все перегородки в длинном коридоре — больше нечему разделять комнаты.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что происходит с запрещёнными зонами при U=0?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">70 / 88</span><div><a href="#lesson-69">← назад</a>　<a href="#lesson-71">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-71" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 71 · фрагмент отчёта · строки 514–526</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 514–526 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L514-L526">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>8.1. Свободный электрон: U→0 При исчезновении барьера потенциал становится равным нулю на всей оси. Дисперсионное соотношение переходит в F(E)=(qc). 25 Поскольку для любого вещественного аргумента косинус находится в диапазоне от −1 до +1, условие разрешённости выполняется при любой E≥0. Следовательно, запрещённые зоны исчезают. Это аналитический результат, который согласуется с численным случаем U=0: в интервале 0–1</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🛝</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">71 / 88</span><div><a href="#lesson-70">← назад</a>　<a href="#lesson-72">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-72" data-chapter="Предел U→∞: стены становятся непроницаемыми">
+<div class="kicker">Урок 72 · фрагмент отчёта · строки 527–532</div>
+<h2>Предел U→∞: стены становятся непроницаемыми</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 527–532 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L527-L532">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>8.2. Электрон в яме с непроницаемыми стенками: U→∞ При бесконечной высоте барьера волновая функция не проникает в соседнюю ячейку. Каждая яма становится независимой бесконечной потенциальной ямой ширины a. Граничные условия:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧱</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Если барьер бесконечно высокий, волна не проходит через него. Каждая яма отделяется от соседней, и вместо широких зон остаются отдельные уровни энергии.</p>
+<div class="analogy"><b>Картинка в голове:</b> Каждую комнату закрыли стеной, через которую нельзя пройти.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что происходит со связью между ямами?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">72 / 88</span><div><a href="#lesson-71">← назад</a>　<a href="#lesson-73">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-73" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 73 · фрагмент отчёта · строки 527–532</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 527–532 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L527-L532">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>8.2. Электрон в яме с непроницаемыми стенками: U→∞ При бесконечной высоте барьера волновая функция не проникает в соседнюю ячейку. Каждая яма становится независимой бесконечной потенциальной ямой ширины a. Граничные условия:</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧩</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">73 / 88</span><div><a href="#lesson-72">← назад</a>　<a href="#lesson-74">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-74" data-chapter="Энергии бесконечной ямы">
+<div class="kicker">Урок 74 · фрагмент отчёта · строки 533–560</div>
+<h2>Энергии бесконечной ямы</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 533–560 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L533-L560">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>(0)=0, (a)=0. Допустимые волновые числа: q_n= na, n=1,2,3, Энергетические уровни: E_n=^2q_n^22m =^2^2n^22ma^2. 26 Для выбранной ширины a=0,60 нм получаются: | Номер уровня | Энергия, эВ | |---:|---:| | 1 | 1,0445 | | 2 | 4,1781 | | 3 | 9,4008 | В этом пределе ширина каждой разрешённой зоны стремится к нулю, а сами зоны превращаются в дискретные уровни. Запрещённые промежутки стремятся к расстояниям между соседними ур</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🏠</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Для ямы с непроницаемыми стенками допустимы отдельные уровни. В отчёте они вычисляются по формуле и сравниваются с пределом очень высокого барьера в модели.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как струна гитары: не любая частота звучит как отдельная устойчивая нота.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Почему уровни становятся отдельными, а не полосами?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">74 / 88</span><div><a href="#lesson-73">← назад</a>　<a href="#lesson-75">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-75" data-chapter="Промежуточные значения U">
+<div class="kicker">Урок 75 · фрагмент отчёта · строки 561–566</div>
+<h2>Промежуточные значения U</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 561–566 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L561-L566">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>8.3. Промежуточные случаи При конечном U барьеры проницаемы, поэтому соседние ямы остаются связанными. Разрешённые зоны имеют конечную ширину. С ростом U связь ослабевает и ширина полос уменьшается. Для выбранных параметров первая зона сужается от 0,0801 эВ при U=2 эВ до 0,00182 эВ при U=10 эВ. Это согласуется с аналитическим предельным случаем непроницаемых стенок.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🌊</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Реальная интересная часть находится между двумя крайностями: барьер конечный, волна немного проникает, ямы связаны, а уровни образуют зоны конечной ширины.</p>
+<div class="analogy"><b>Картинка в голове:</b> Дверь между комнатами не настежь и не заперта наглухо — пройти трудно, но можно.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что отличает промежуточный режим от двух пределов?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">75 / 88</span><div><a href="#lesson-74">← назад</a>　<a href="#lesson-76">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-76" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 76 · фрагмент отчёта · строки 561–566</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 561–566 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L561-L566">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>8.3. Промежуточные случаи При конечном U барьеры проницаемы, поэтому соседние ямы остаются связанными. Разрешённые зоны имеют конечную ширину. С ростом U связь ослабевает и ширина полос уменьшается. Для выбранных параметров первая зона сужается от 0,0801 эВ при U=2 эВ до 0,00182 эВ при U=10 эВ. Это согласуется с аналитическим предельным случаем непроницаемых стенок.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🪜</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">76 / 88</span><div><a href="#lesson-75">← назад</a>　<a href="#lesson-77">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-77" data-chapter="Раздел 9. Проверка точности">
+<div class="kicker">Урок 77 · фрагмент отчёта · строки 567–568</div>
+<h2>Раздел 9. Проверка точности</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 567–568 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L567-L568">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>9. Проверка точности и устойчивости</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🔎</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Вычисление может выглядеть правдоподобно и всё же содержать ошибку. Поэтому результат нужно сравнить с независимым способом расчёта.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как перепроверить ответ по ключам после решения задачи.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зачем проверять численное решение?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">77 / 88</span><div><a href="#lesson-76">← назад</a>　<a href="#lesson-78">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-78" data-chapter="Разбираем этот фрагмент ещё медленнее">
+<div class="kicker">Урок 78 · фрагмент отчёта · строки 567–568</div>
+<h2>Разбираем этот фрагмент ещё медленнее</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 567–568 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L567-L568">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>9. Проверка точности и устойчивости</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🎨</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Не пытайся запомнить весь абзац целиком. Сначала найди в нём главную мысль, затем отдельно назови каждое новое слово и только после этого посмотри на формулу или график. В отчёте этот маленький шаг нужен для следующего вывода, поэтому пропускать его не стоит.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как собирать большой пазл: сначала находить детали по одной, а потом соединять.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Можешь пересказать этот кусочек одним простым предложением?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">78 / 88</span><div><a href="#lesson-77">← назад</a>　<a href="#lesson-79">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-79" data-chapter="Две независимые дороги к одному ответу">
+<div class="kicker">Урок 79 · фрагмент отчёта · строки 569–590</div>
+<h2>Две независимые дороги к одному ответу</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 569–590 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L569-L590">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>9.1. Сравнение RK4 с аналитической матрицей Для независимой проверки реализованы два способа вычисления дискриминанта: 1. аналитический перенос через прямоугольные участки; 2. численное интегрирование системы (20) методом RK4 и вычисление половины следа полученной матрицы. Проверка проведена для U=5 эВ на 151 значении энергии от 0,15 до 9,8 эВ. На одну ячейку приходилось приблизительно 1800 шагов интегрирования. Табл</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🚪</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>В работе сравниваются аналитический перенос через прямоугольные участки и численное интегрирование RK4. Если оба способа дают почти одинаковый дискриминант, это сильный признак правильной реализации.</p>
+<div class="analogy"><b>Картинка в голове:</b> Измерить длину комнаты рулеткой и шагами: ответы должны быть близкими.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какие два метода сравнивают?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">79 / 88</span><div><a href="#lesson-78">← назад</a>　<a href="#lesson-80">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-80" data-chapter="Уточнение границ зон">
+<div class="kicker">Урок 80 · фрагмент отчёта · строки 591–594</div>
+<h2>Уточнение границ зон</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 591–594 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L591-L594">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>9.2. Уточнение границ Первоначальное сканирование по энергии используется для нахождения интервалов, содержащих пересечения F(E)=+1 или F(E)=−1. После этого корень уточняется методом бисекции. Такое разделение позволяет сначала быстро обнаружить границы, а затем определить их положение с высокой точностью.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧸</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>После грубого поиска бисекция сужает интервал, внутри которого находится корень. Каждый шаг делит отрезок пополам и оставляет половину, где корень ещё возможен.</p>
+<div class="analogy"><b>Картинка в голове:</b> Ищем спрятанную игрушку, каждый раз выбирая половину комнаты.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что делает бисекция с интервалом?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">80 / 88</span><div><a href="#lesson-79">← назад</a>　<a href="#lesson-81">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-81" data-chapter="Ограничения численного расчёта">
+<div class="kicker">Урок 81 · фрагмент отчёта · строки 595–598</div>
+<h2>Ограничения численного расчёта</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 595–598 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L595-L598">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>9.3. Ограничения численного расчёта В расчёте рассматривается конечный интервал энергий 0–10 эВ. Поэтому последняя отображаемая зона может быть обрезана верхней границей диапазона и не обязательно заканчивается на своей физической границе. Кроме того, при очень больших U гиперболические функции могут приводить к переполнению чисел с плавающей точкой. Для выбранного диапазона U до 10 эВ это ограничение не является сущ</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">📏</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Любой компьютерный расчёт имеет конечный шаг, конечный диапазон энергии и погрешность округления. Поэтому нельзя говорить, что программа проверила абсолютно все возможные энергии.</p>
+<div class="analogy"><b>Картинка в голове:</b> Фотография имеет ограниченное разрешение: мелкие детали могут быть не видны.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Почему численный результат не является бесконечно точным?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">81 / 88</span><div><a href="#lesson-80">← назад</a>　<a href="#lesson-82">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-82" data-chapter="Раздел 10. Модель и настоящий кристалл">
+<div class="kicker">Урок 82 · фрагмент отчёта · строки 599–606</div>
+<h2>Раздел 10. Модель и настоящий кристалл</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 599–606 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L599-L606">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>10. Сопоставление с реальными кристаллами и ограничения модели Прямые экспериментальные данные для конкретного материала в задании не приведены. Выбранные параметры являются учебными, поэтому их нельзя выдавать за измерения реального вещества. Модель Кронига—Пенни предназначена прежде всего для объяснения механизма возникновения энергетических зон. Реальные кристаллы трёхмерны, имеют сложную структуру атомов и электр</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">💡</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Модель упрощает реальность: она одномерная, потенциал прямоугольный, масса постоянная. Настоящие кристаллы трёхмерны и сложнее. Модель полезна для понимания принципа, но не описывает каждый материал точно.</p>
+<div class="analogy"><b>Картинка в голове:</b> Учебный глобус помогает понять Землю, но не показывает каждую улицу и гору.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Назови одно упрощение модели.</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">82 / 88</span><div><a href="#lesson-81">← назад</a>　<a href="#lesson-83">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-83" data-chapter="Раздел 11. Обсуждение результатов">
+<div class="kicker">Урок 83 · фрагмент отчёта · строки 607–616</div>
+<h2>Раздел 11. Обсуждение результатов</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 607–616 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L607-L616">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>11. Обсуждение результатов Полученные результаты показывают, что периодичность потенциала приводит к появлению энергетических зон. Основной инструмент анализа — дискриминант F(E), определяемый половиной следа матрицы переноса одной ячейки. При U=0 потенциальная структура исчезает, и запрещённые зоны отсутствуют. При увеличении U возникают запрещённые интервалы, а разрешённые зоны сужаются. Это объясняется тем, что эл</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🛝</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Обсуждение — это не повтор таблиц. Здесь объясняется, почему получились именно такие результаты: рост U ослабляет связь ям, сужает зоны и приближает систему к отдельным уровням.</p>
+<div class="analogy"><b>Картинка в голове:</b> Не просто показать оценку за контрольную, а объяснить, почему она такая.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Чем обсуждение отличается от таблицы результатов?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">83 / 88</span><div><a href="#lesson-82">← назад</a>　<a href="#lesson-84">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-84" data-chapter="Раздел 12. Заключение">
+<div class="kicker">Урок 84 · фрагмент отчёта · строки 617–620</div>
+<h2>Раздел 12. Заключение</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 617–620 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L617-L620">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>12. Заключение В ходе работы построена и исследована численная модель зонной структуры одномерного кристалла в модели Кронига—Пенни.</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧱</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Заключение отвечает: достигнута ли цель и какие задачи выполнены. Здесь коротко собираются главные выводы всей работы.</p>
+<div class="analogy"><b>Картинка в голове:</b> Финишный круг после длинной прогулки: вспоминаем, что увидели.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Нужно ли в заключении вводить совершенно новую теорию?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">84 / 88</span><div><a href="#lesson-83">← назад</a>　<a href="#lesson-85">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-85" data-chapter="Девять итогов работы">
+<div class="kicker">Урок 85 · фрагмент отчёта · строки 621–632</div>
+<h2>Девять итогов работы</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 621–632 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L621-L632">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>1. Записано стационарное уравнение Шрёдингера для периодического прямоугольного потенциала. 2. Получены решения внутри ямы и барьера, построены матрицы переноса. 3. Из условия Блоха выведено дисперсионное соотношение F(E)=cos(kc). 4. Установлен критерий разрешённых энергий |F(E)|≤1. 5. Реализовано численное интегрирование уравнения методом RK4 и уточнение границ зон методом бисекции. 6. Исследованы высоты барьера 0; </div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🧩</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>В выводах перечислены конкретные результаты: записано уравнение, выведен критерий зон, сделан расчёт, исследованы пять значений U и проверена точность.</p>
+<div class="analogy"><b>Картинка в голове:</b> Чек-лист после сборки модели: отмечаем, какие детали действительно установлены.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Сколько значений высоты барьера исследовано?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">85 / 88</span><div><a href="#lesson-84">← назад</a>　<a href="#lesson-86">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-86" data-chapter="Раздел 13. Список литературы">
+<div class="kicker">Урок 86 · фрагмент отчёта · строки 633–641</div>
+<h2>Раздел 13. Список литературы</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 633–641 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L633-L641">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>13. Список литературы 1. Задание по компьютерному моделированию, 3 семестр, второй модуль. Материал курса ИТМО. 2. Kittel C. *Introduction to Solid State Physics*. 8th ed. Wiley, 2004. 3. Ashcroft N. W., Mermin N. D. *Solid State Physics*. Holt, Rinehart and Winston, 1976. 4. Kronig R. de L., Penney W. G. Quantum mechanics of electrons in crystal lattices // *Proceedings of the Royal Society A*. 1931. Vol. 130. P. 49</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🏠</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Список литературы показывает, на какие источники опиралась работа: задание курса, учебники по физике твёрдого тела, исходную статью Кронига и Пенни и материалы по численным методам.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как список ингредиентов и источников рецепта: можно проверить, откуда взялись идеи.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Зачем указывать источники?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">86 / 88</span><div><a href="#lesson-85">← назад</a>　<a href="#lesson-87">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-87" data-chapter="Раздел 14. Сценарий защиты">
+<div class="kicker">Урок 87 · фрагмент отчёта · строки 642–666</div>
+<h2>Раздел 14. Сценарий защиты</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 642–666 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L642-L666">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>14. Приложение. Краткий сценарий защиты Что моделируется? Электрон в одномерном кристалле, который представлен периодической последовательностью участков с низкой и высокой потенциальной энергией. Почему возникают разрешённые и запрещённые зоны? Из-за периодичности потенциала волновая функция должна удовлетворять условию Блоха. Из него следует, что энергия разрешена только при |F(E)|≤1. Что означает высота барьера U?</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🌊</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>В приложении собран короткий рассказ для преподавателя. Его задача — связать цель, модель, метод и главный результат в понятную последовательность.</p>
+<div class="analogy"><b>Картинка в голове:</b> Как шпаргалка для экскурсовода: не вся энциклопедия, а маршрут рассказа.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Какие четыре вещи стоит назвать в защите?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">87 / 88</span><div><a href="#lesson-86">← назад</a>　<a href="#lesson-88">дальше →</a></div></footer>
+</section>
+<section class="sheet micro" id="lesson-88" data-chapter="Воспроизводимость: можно ли повторить расчёт">
+<div class="kicker">Урок 88 · фрагмент отчёта · строки 667–677</div>
+<h2>Воспроизводимость: можно ли повторить расчёт</h2>
+<div class="source"><b>Где это в отчёте:</b> строки 667–677 · <a target="_blank" rel="noopener" href="https://github.com/spangelis/physic-modeling-1/blob/main/REPORT.md#L667-L677">открыть точный фрагмент отчёта ↗</a></div>
+<div class="report-quote"><b>О чём говорит отчёт:</b><br>Примечание о воспроизводимости Исходный код расположен в файле model.py. Таблица границ зон — data/band_edges.csv. Полная численная сводка и параметры проверки — data/summary.json. Для повторного запуска требуется Python 3.10+ и библиотеки numpy, scipy, matplotlib. Установка зависимостей: \`\`\`bash python -m pip install numpy scipy matplotlib python model.py \`\`\`</div>
+<div class="kid"><div class="picture" aria-hidden="true"><div class="toy">🪜</div><div class="picture-label">Представь это как маленькую деталь большой истории</div></div>
+<h3>Объяснение на детском языке</h3><p>Последнее примечание нужно, чтобы другой человек мог понять, какие файлы и настройки использовались, и повторить вычисления. Воспроизводимость — важная часть компьютерной науки.</p>
+<div class="analogy"><b>Картинка в голове:</b> Если дать другу точный рецепт и инструменты, он должен суметь получить похожий результат.</div>
+<div class="remember"><b>Запомни:</b> этот урок — один маленький кирпичик. Он нужен, чтобы следующий кусочек отчёта не выглядел внезапной магией.</div>
+</div>
+<details class="quiz"><summary>Проверить себя — показать ответ</summary><p><b>Вопрос:</b> Что означает воспроизводимый расчёт?</p><p><b>Подсказка:</b> попробуй сначала ответить без подсматривания, затем вернись к объяснению выше.</p></details>
+<footer><span class="page-num">88 / 88</span><div><a href="#lesson-87">← назад</a>　<a href="#lesson-88">дальше →</a></div></footer>
+</section>
+<section id="old-book"><div class="old-intro"><div class="kicker">Архив · предыдущая версия сохранена</div><h2>Прежние 20 больших листов</h2><p>Все старые иллюстрации, аналогии и интерактивные упражнения сохранены ниже без удаления. Новая последовательная книжка выше — основной маршрут по отчёту; эти листы можно использовать для повторения целой темы.</p></div>
 <section class="sheet" id="s1"><div class="kicker">Лист 01 · знакомство</div><span class="sticker" style="color:#c07a20">НЕ НУЖНО ЗНАТЬ ФИЗИКУ</span><h1>Куда пропадают энергии?</h1><p class="lead">Книжка-раскраска о том, почему внутри кристалла электрону подходят не любые значения энергии.</p>
 <div class="visual"><svg viewBox="0 0 700 260" role="img" aria-label="Мультяшный проводник с дорожкой и светящимися шариками"><rect x="15" y="15" width="670" height="230" rx="25" fill="#f3f8ff" stroke="#9fb4d0" stroke-width="3"/><path d="M65 170 Q170 55 270 170 T475 170 T635 170" fill="none" stroke="#4777b9" stroke-width="13" stroke-linecap="round"/><g fill="#ffd45c" stroke="#a76b14" stroke-width="4"><circle cx="170" cy="112" r="22"/><circle cx="370" cy="160" r="22"/><circle cx="575" cy="147" r="22"/></g><g font-size="28" text-anchor="middle"><text x="170" y="121">⚡</text><text x="370" y="169">⚡</text><text x="575" y="156">⚡</text></g><text x="350" y="45" text-anchor="middle" fill="#344b68" font-size="19" font-weight="bold">Представим кристалл как повторяющуюся дорожку</text></svg><div class="caption">Это не фотография настоящего электрона, а наша учебная картинка.</div></div>
 <div class="card yellow"><div class="big">Главная мысль всей работы:</div> внутри идеально повторяющегося кристалла есть энергии, которые электрон может иметь, и промежутки, которые ему недоступны.</div>
 <p>Мы не будем прыгать сразу в страшные формулы. Сначала соберём смысл из маленьких деталей. Один лист — одна идея. Можно читать по одному листу и делать паузы.</p><div class="say">Правило книжки: если слово непонятно — остановись. Здесь каждое новое слово сначала объясняется обычным языком.</div></section>
-
 <section class="sheet" id="s2"><div class="kicker">Лист 02 · что изучаем</div><h2>Кристалл — это повторяющийся узор</h2><p>Представь длинный забор: секция, секция, секция, секция. Кристалл тоже можно представить как узор, который повторяется снова и снова.</p>
 <div class="visual"><svg viewBox="0 0 700 210"><rect x="25" y="40" width="650" height="120" rx="15" fill="#f8fbff" stroke="#9aabc2" stroke-width="3"/><g fill="#83b5ef" stroke="#315f9f" stroke-width="3"><rect x="45" y="65" width="90" height="70" rx="12"/><rect x="155" y="65" width="90" height="70" rx="12"/><rect x="265" y="65" width="90" height="70" rx="12"/><rect x="375" y="65" width="90" height="70" rx="12"/><rect x="485" y="65" width="90" height="70" rx="12"/></g><g fill="#183c68" font-size="20" font-weight="bold" text-anchor="middle"><text x="90" y="108">узор</text><text x="200" y="108">узор</text><text x="310" y="108">узор</text><text x="420" y="108">узор</text><text x="530" y="108">узор</text></g><path d="M45 178H575 M45 171V185 M575 171V185" stroke="#d28a22" stroke-width="3"/><text x="310" y="202" text-anchor="middle" fill="#9a651b" font-size="16">один повтор = один период</text></svg></div>
 <div class="grid"><div class="card blue"><b>Одна ячейка</b><br>Один маленький повторяющийся кусочек.</div><div class="card green"><b>Период</b><br>Длина этого кусочка. Обозначим буквой c.</div></div>
 <p>Мы изучаем не весь настоящий трёхмерный кристалл, а его упрощённую дорожку в одном направлении. Это как посмотреть на длинный забор сбоку и изучить только расстояния между секциями.</p><div class="say">Запомни: период — это «через какое расстояние рисунок повторяется».</div></section>
-
 <section class="sheet" id="s3"><div class="kicker">Лист 03 · герой истории</div><h2>Кто такой электрон?</h2><p>Электрон — очень маленькая частица, которая входит в состав атомов. В нашей задаче мы изучаем, как электрон ведёт себя внутри материала.</p>
 <div class="visual"><svg viewBox="0 0 700 230"><circle cx="350" cy="112" r="68" fill="#e8f3ff" stroke="#4478b8" stroke-width="4"/><circle cx="350" cy="112" r="20" fill="#ffd45c" stroke="#a66c12" stroke-width="3"/><path d="M235 112a115 55 0 1 0 230 0a115 55 0 1 0 -230 0" fill="none" stroke="#9a78d4" stroke-width="4" stroke-dasharray="8 8"/><circle cx="235" cy="112" r="13" fill="#ff8c9b" stroke="#a63b52" stroke-width="3"/><path d="M249 84L210 49" stroke="#a63b52" stroke-width="2"/><text x="195" y="42" font-size="17" fill="#a63b52">электрон</text><text x="350" y="117" text-anchor="middle" font-size="15" font-weight="bold" fill="#714b0e">атом</text></svg><div class="caption">Схема условная: электрон не летает по такой аккуратной планетной орбите.</div></div>
 <p>В квантовой физике мы не рисуем электрон как крошечный шарик, который точно едет по рельсам. Вместо этого используем <b>волновую функцию</b> — математическое описание того, как электрон может быть распределён в пространстве.</p><div class="card pink"><b>Слово «квантовый»</b> не означает магию. Оно означает, что на очень маленьком масштабе природа подчиняется правилам, отличным от привычных правил больших предметов.</div></section>
-
 <section class="sheet" id="s4"><div class="kicker">Лист 04 · где находится электрон</div><h2>Что значит «ямы» и «барьеры»?</h2><p>Представим рельеф дорожки для шарика. Есть низкие участки и высокие участки. В модели это не настоящие ямы в земле, а уровни потенциальной энергии.</p>
 <div class="visual"><svg viewBox="0 0 700 260"><rect x="35" y="40" width="630" height="180" rx="14" fill="#f8fbff" stroke="#b8c7d9" stroke-width="2"/><path d="M55 175H220V75H365V175H530V75H645" fill="none" stroke="#d58a26" stroke-width="9" stroke-linejoin="round"/><path d="M55 175H220V75H365V175H530V75H645" fill="none" stroke="#f4c46d" stroke-width="3"/><text x="130" y="205" font-size="18" fill="#2764a5" font-weight="bold" text-anchor="middle">низкий участок</text><text x="290" y="57" font-size="18" fill="#9c5e0d" font-weight="bold" text-anchor="middle">высокий участок</text><text x="445" y="205" font-size="18" fill="#2764a5" font-weight="bold" text-anchor="middle">низкий участок</text><text x="580" y="57" font-size="18" fill="#9c5e0d" font-weight="bold" text-anchor="middle">высокий</text></svg></div>
 <div class="grid"><div class="card blue"><b>Яма</b><br>Участок с низкой потенциальной энергией. В нашей модели V=0.</div><div class="card orange"><b>Барьер</b><br>Участок с более высокой потенциальной энергией. В модели V=U.</div></div>
 <p>Слова «яма» и «барьер» — названия на графике энергии. Не нужно представлять яму с водой или бетонную стену. Это просто два разных уровня.</p><div class="say">Мы будем называть низкую полку «ямой», а высокую полку «барьером» только ради удобства.</div></section>
-
 <section class="sheet" id="s5"><div class="kicker">Лист 05 · энергия</div><h2>Энергия — это числовой запас</h2><p>В быту мы говорим: у велосипеда есть скорость, у батарейки — запас энергии, у мяча на полке — возможность упасть. В физике энергия — число, которое помогает описать состояние системы.</p>
 <div class="visual"><svg viewBox="0 0 700 250"><path d="M80 200H620" stroke="#526982" stroke-width="4"/><rect x="130" y="120" width="110" height="80" rx="12" fill="#83b8ee" stroke="#315f9f" stroke-width="3"/><rect x="295" y="70" width="110" height="130" rx="12" fill="#ffd77a" stroke="#ae771d" stroke-width="3"/><rect x="460" y="25" width="110" height="175" rx="12" fill="#f49ab0" stroke="#a83c5b" stroke-width="3"/><g fill="#263c58" font-size="18" font-weight="bold" text-anchor="middle"><text x="185" y="160">мало</text><text x="350" y="112">больше</text><text x="515" y="65">ещё</text></g><text x="350" y="232" fill="#536780" font-size="15" text-anchor="middle">условная шкала энергии — не реальные числа</text></svg></div>
 <p>В нашей работе энергия измеряется в <b>электрон-вольтах</b>. Это маленькая удобная единица для атомов и электронов.</p><div class="card yellow"><b>эВ — это единица, а не отдельная частица.</b><br>Как сантиметр измеряет длину, так электрон-вольт измеряет энергию. «5 эВ» читается: пять электрон-вольт.</div>
 <p>Почему не джоули? Джоуль — большая единица для таких маленьких процессов. Электрон-вольты позволяют писать удобные числа.</p></section>
-
 <section class="sheet" id="s6"><div class="kicker">Лист 06 · собираем одну ячейку</div><h2>Наша маленькая повторяющаяся дорожка</h2><p>В каждой ячейке сначала низкий участок, потом высокий. Затем рисунок начинается заново.</p>
 <div class="visual"><svg viewBox="0 0 700 280"><rect x="65" y="55" width="570" height="160" fill="#f8fbff" stroke="#9aabc2" stroke-width="2"/><rect x="85" y="110" width="300" height="105" fill="#b9ddff" stroke="#3979bd" stroke-width="3"/><rect x="385" y="55" width="200" height="160" fill="#ffd88a" stroke="#c18324" stroke-width="3"/><text x="235" y="165" font-size="23" text-anchor="middle" font-weight="bold" fill="#285f99">ЯМА</text><text x="485" y="135" font-size="23" text-anchor="middle" font-weight="bold" fill="#8a570d">БАРЬЕР</text><path d="M85 235H585 M85 226V244 M585 226V244" stroke="#354d69" stroke-width="3"/><text x="335" y="265" text-anchor="middle" font-size="19" fill="#354d69">c — весь повтор целиком</text><path d="M85 90H385 M85 83V97 M385 83V97" stroke="#3979bd" stroke-width="2"/><text x="235" y="80" text-anchor="middle" fill="#285f99" font-size="17">a</text><path d="M385 35H585 M385 28V42 M585 28V42" stroke="#c18324" stroke-width="2"/><text x="485" y="25" text-anchor="middle" fill="#8a570d" font-size="17">b</text></svg></div>
 <div class="formula">c = a + b</div>
 <p>Это не сложная физика. Вся длина кусочка равна длине синей части плюс длине жёлтой части.</p><div class="grid"><div class="card blue"><b>a = 0,60 нм</b><br>ширина синей части</div><div class="card orange"><b>b = 0,40 нм</b><br>ширина жёлтой части</div><div class="card green"><b>c = 1,00 нм</b><br>вся ячейка</div></div>
 <p><b>нм</b> — нанометр, очень маленькая единица длины. Один нанометр — одна миллиардная метра.</p></section>
-
 <section class="sheet" id="s7"><div class="kicker">Лист 07 · наши настройки</div><h2>Сначала договоримся о числах</h2><p>Чтобы сравнение было честным, мы меняем одну ручку, а остальные оставляем на месте.</p>
 <div class="card yellow"><b>Наша модель:</b><br>яма 0,60 нм · барьер 0,40 нм · вся ячейка 1 нм · масса электрона обычная.</div>
 <p>Главная ручка — высота барьера U. Мы пробуем U=0, 0,5, 2, 5 и 10 эВ.</p><div class="visual"><svg viewBox="0 0 700 250"><path d="M50 205H650" stroke="#526982" stroke-width="3"/><g fill="#ffce73" stroke="#b87920" stroke-width="2"><rect x="70" y="185" width="80" height="20"/><rect x="190" y="160" width="80" height="45"/><rect x="310" y="125" width="80" height="80"/><rect x="430" y="80" width="80" height="125"/><rect x="550" y="25" width="80" height="180"/></g><g fill="#455a75" font-size="16" text-anchor="middle"><text x="110" y="230">0</text><text x="230" y="230">0,5</text><text x="350" y="230">2</text><text x="470" y="230">5</text><text x="590" y="230">10 эВ</text></g><text x="350" y="18" text-anchor="middle" font-size="16" fill="#536780">Чем выше U, тем выше жёлтая ступенька</text></svg></div>
 <p>Представь, что мы поднимаем стенку между соседними комнатами. При маленькой стенке перейти в соседнюю комнату проще. При высокой — сложнее.</p><div class="say">Эксперимент в модели: меняем высоту жёлтой ступеньки и смотрим, как меняются доступные энергии.</div></section>
-
 <section class="sheet" id="s8"><div class="kicker">Лист 08 · почему вообще волна</div><h2>Электрон описывается волной</h2><p>Для маленьких частиц нужна квантовая модель. В ней есть волновая функция ψ (читается «пси»). Пока воспринимай её как специальную волнистую линию, которую мы вычисляем.</p>
 <div class="visual"><svg viewBox="0 0 700 230"><path d="M35 115H665" stroke="#aab8ca" stroke-width="2"/><path d="M35 115 C70 20 105 20 140 115 S210 210 245 115 S315 20 350 115 S420 210 455 115 S525 20 560 115 S630 210 665 115" fill="none" stroke="#6b55b5" stroke-width="5"/><g fill="#6b55b5"><circle cx="140" cy="115" r="6"/><circle cx="350" cy="115" r="6"/><circle cx="560" cy="115" r="6"/></g><text x="350" y="28" text-anchor="middle" font-size="18" fill="#58458e" font-weight="bold">волновая функция ψ(x)</text></svg><div class="caption">Волна нарисована как иллюстрация; это не траектория маленького шарика.</div></div>
 <p>Почему волна? Потому что электрон может проявлять волновые свойства. Именно из-за этого возможны интерференция и туннельное проникновение через конечные барьеры.</p><div class="card purple"><b>Пока достаточно помнить:</b><br>ψ — математическое описание состояния электрона. Мы будем находить, как эта функция выглядит внутри ямы и барьера.</div></section>
-
 <section class="sheet" id="s9"><div class="kicker">Лист 09 · волна внутри ямы</div><h2>В низкой части волна колеблется</h2><p>В яме потенциальная энергия равна нулю. Поэтому волновая функция ведёт себя как обычная синусоидальная волна.</p>
 <div class="visual"><svg viewBox="0 0 700 230"><rect x="30" y="25" width="640" height="180" rx="15" fill="#e5f3ff" stroke="#8eb8e4" stroke-width="2"/><path d="M50 115 C80 25 110 25 140 115 S200 205 230 115 S290 25 320 115 S380 205 410 115 S470 25 500 115 S560 205 590 115 S640 25 660 115" fill="none" stroke="#326db0" stroke-width="5"/><text x="350" y="50" text-anchor="middle" fill="#285b93" font-size="18" font-weight="bold">синяя волна в яме</text></svg></div>
 <p>Чем больше энергия, тем чаще может колебаться волна. Как на верёвке: можно сделать редкие большие изгибы, а можно частые мелкие.</p><div class="say">Сейчас мы не вычисляем конкретную волну. Мы только знакомимся с её формой, чтобы позже понять математику.</div></section>
-
 <section class="sheet" id="s10"><div class="kicker">Лист 10 · волна внутри барьера</div><h2>В высокой части волна затухает</h2><p>Если энергия электрона ниже высоты барьера, волна в барьере не продолжает обычные колебания. Она затухает.</p>
 <div class="visual"><svg viewBox="0 0 700 250"><rect x="25" y="25" width="250" height="190" fill="#e3f2ff" stroke="#8eb8e4" stroke-width="2"/><rect x="275" y="25" width="400" height="190" fill="#fff0d3" stroke="#e2b45f" stroke-width="2"/><path d="M35 120 C60 35 85 35 110 120 S160 205 185 120 S235 35 260 120 C310 150 340 177 390 187 S500 199 665 200" fill="none" stroke="#326db0" stroke-width="5"/><text x="150" y="48" text-anchor="middle" fill="#285b93" font-size="17">яма</text><text x="475" y="48" text-anchor="middle" fill="#986314" font-size="17">барьер</text></svg></div>
 <p>Важный сюрприз: волна не обрывается мгновенно у края. Она немного проникает внутрь барьера. Благодаря этому соседние ямы могут «чувствовать» друг друга.</p><div class="card orange"><b>Туннелирование</b><br>Это название эффекта, при котором квантовая частица может проникать через область, которую обычный шарик с такой энергией не преодолел бы.</div></section>
-
 <section class="sheet" id="s11"><div class="kicker">Лист 11 · что меняется в барьере</div><h2>Подняли стену — волна проникла меньше</h2><p>Посмотри на три картинки. Чем выше барьер, тем быстрее затухает волна внутри него.</p>
 <div class="visual"><svg viewBox="0 0 700 300"><g font-size="16" fill="#455a75"><text x="20" y="75">Низкий</text><text x="20" y="165">Средний</text><text x="20" y="255">Высокий</text></g><g fill="#fff0d3" stroke="#dfb35f"><rect x="115" y="35" width="550" height="65"/><rect x="115" y="125" width="550" height="65"/><rect x="115" y="215" width="550" height="65"/></g><g fill="none" stroke="#3976b8" stroke-width="4"><path d="M120 67 Q145 5 170 67 T220 67 T270 67 T320 67 T370 67 T420 67 T470 67 T520 67 T570 67 T620 67"/><path d="M120 157 Q145 95 170 157 T220 157 T270 157 T320 157 Q360 160 400 177 T500 187 T650 188"/><path d="M120 247 Q145 185 170 247 T220 247 T270 247 T320 247 Q345 260 365 270 T430 278 T650 279"/></g></svg><div class="caption">Условный рисунок проникновения волны; точная форма рассчитывается математически.</div></div>
 <p>Вот почему высота U — важная ручка в нашей модели. Меняем её, а затем проверяем, как меняется ширина энергетических полос.</p></section>
-
 <section class="sheet" id="s12"><div class="kicker">Лист 12 · от одной ямы к цепочке</div><h2>Одна комната или много комнат?</h2><p>Если стенки очень высокие, электрон почти заперт в каждой отдельной яме. Если стенки низкие, соседние ямы связаны сильнее.</p>
 <div class="grid"><div class="card blue"><b>Одна изолированная яма</b><div class="visual"><svg viewBox="0 0 250 120"><path d="M20 20V100H230V20" fill="none" stroke="#315f9f" stroke-width="7"/><path d="M25 75 Q125 0 225 75" fill="none" stroke="#6b55b5" stroke-width="4"/></svg></div>У неё отдельные уровни энергии.</div><div class="card green"><b>Много соседних ям</b><div class="visual"><svg viewBox="0 0 250 120"><path d="M10 25V100H70V25H130V100H190V25H240" fill="none" stroke="#315f9f" stroke-width="6"/><path d="M12 75 Q40 10 68 75 T124 75 T180 75 T238 75" fill="none" stroke="#6b55b5" stroke-width="4"/></svg></div>Уровни превращаются в полосы близких энергий.</div></div>
 <p>Это центральная идея модели Кронига—Пенни: повторяющиеся ямы и конечные стенки между ними создают энергетические зоны.</p></section>
-
 <section class="sheet" id="s13"><div class="kicker">Лист 13 · что такое зона</div><h2>Разрешённая зона — это полоса</h2><p>Представь радиостанции. Между станциями есть места, где нет устойчивого сигнала. В кристалле похожая идея: одни интервалы энергии доступны, другие — нет.</p>
 <div class="visual"><svg viewBox="0 0 700 260"><text x="40" y="35" font-size="16" fill="#526982">Энергия выше ↑</text><rect x="90" y="65" width="520" height="48" rx="8" fill="#bcebd0" stroke="#3b9a68" stroke-width="3"/><rect x="90" y="113" width="520" height="42" fill="#ffe1e7" stroke="#c45c75" stroke-width="2"/><rect x="90" y="155" width="520" height="48" rx="8" fill="#bcebd0" stroke="#3b9a68" stroke-width="3"/><g font-size="19" font-weight="bold" text-anchor="middle"><text x="350" y="96" fill="#247449">МОЖНО</text><text x="350" y="140" fill="#a33f5a">НЕЛЬЗЯ</text><text x="350" y="186" fill="#247449">МОЖНО</text></g><text x="350" y="235" text-anchor="middle" font-size="15" fill="#526982">полосы показывают интервалы энергии</text></svg></div>
 <div class="grid"><div class="card green"><b>Разрешённая зона</b><br>Энергии, которые допускаются моделью.</div><div class="card pink"><b>Запрещённая зона</b><br>Промежуток между полосами, где решения нужного типа нет.</div></div>
 <p>Запрещённая зона — не место в пространстве и не физическая стена. Это промежуток на шкале энергии.</p></section>
-
 <section class="sheet" id="s14"><div class="kicker">Лист 14 · почему полосы возникают</div><h2>Повторяющийся узор заставляет волны согласовываться</h2><p>Представь, что ты хлопаешь в ладоши в комнате с повторяющимися стенами. Отражённые звуки складываются. Для волны электрона периодическая структура тоже создаёт условия, при которых некоторые режимы возможны, а другие — нет.</p>
 <div class="visual"><svg viewBox="0 0 700 240"><g stroke="#d3a34b" stroke-width="3" fill="#fff0d3"><rect x="80" y="40" width="30" height="160"/><rect x="220" y="40" width="30" height="160"/><rect x="360" y="40" width="30" height="160"/><rect x="500" y="40" width="30" height="160"/><rect x="640" y="40" width="30" height="160"/></g><g fill="none" stroke="#4d83c4" stroke-width="4"><path d="M20 120 Q55 30 90 120 T160 120 T230 120 T300 120 T370 120 T440 120 T510 120 T580 120 T650 120 T690 120"/><path d="M20 145 Q55 55 90 145 T160 145 T230 145 T300 145 T370 145 T440 145 T510 145 T580 145 T650 145 T690 145" opacity=".45"/></g></svg></div>
 <p>В математике это учитывается условием Блоха. Не нужно заучивать это слово прямо сейчас. Смысл такой: поскольку узор повторяется, волна после одного периода должна повториться с определённым сдвигом фазы.</p><div class="card purple"><b>Фаза</b> — это «на каком месте колебания» находится волна: на вершине, внизу или посередине.</div></section>
-
 <section class="sheet" id="s15"><div class="kicker">Лист 15 · читаем первый график</div><h2>График — это не картинка для красоты</h2><p>Научный график отвечает на вопрос: как одна величина меняется при изменении другой?</p>
 <div class="visual"><svg viewBox="0 0 700 300"><path d="M80 35V250H650" fill="none" stroke="#263b55" stroke-width="4"/><path d="M90 210 C140 45 190 45 240 210 S340 280 390 130 S490 15 540 125 S610 240 645 170" fill="none" stroke="#3976b8" stroke-width="5"/><text x="365" y="290" text-anchor="middle" font-size="17" fill="#354b66">энергия E →</text><text x="22" y="145" transform="rotate(-90 22 145)" text-anchor="middle" font-size="17" fill="#354b66">значение F(E)</text><path d="M80 80H650 M80 220H650" stroke="#3c9b68" stroke-dasharray="8 6" stroke-width="2"/><text x="645" y="70" text-anchor="end" fill="#247449" font-size="15">+1</text><text x="645" y="214" text-anchor="end" fill="#247449" font-size="15">−1</text></svg><div class="caption">Схема формы графика для обучения; точный расчётный график находится в разделе результатов проекта.</div></div>
 <p>По горизонтали — энергия. По вертикали — число F(E), которое вычисляет наша программа. Две зелёные линии отмечают границы от −1 до +1.</p><p><b>Смотри на синюю кривую:</b> пока она находится между зелёными линиями, энергия разрешена. Вышла за них — попали в запрещённый промежуток.</p></section>
-
 <section class="sheet" id="s16"><div class="kicker">Лист 16 · формула без паники</div><h2>Вся сложная формула нужна для одного ответа</h2><p>Мы называем F(E) «проверкой энергии». Компьютер подставляет энергию и получает число.</p>
 <div class="formula">|F(E)| ≤ 1</div>
 <p>Читаем по кусочкам:</p><ol class="steps"><li><b>F(E)</b> — число, которое программа посчитала для выбранной энергии.</li><li><b>Вертикальные палочки</b> означают: смотрим на величину числа без знака. Например, |-2| = 2.</li><li><b>≤</b> означает «меньше или равно».</li><li><b>1</b> — верхняя граница нашего разрешённого коридора.</li></ol>
 <div class="card green"><b>Проверка на пальцах:</b><br>F(E)=0,4 → подходит. F(E)=−0,8 → подходит. F(E)=1,7 → не подходит.</div>
 <details><summary>Хочу увидеть более математическое объяснение</summary><p>Из условия Блоха получается F(E)=cos(kc). Для вещественного волнового числа k косинус может принимать только значения от −1 до +1. Поэтому условие |F(E)|≤1 является критерием разрешённой энергии.</p></details></section>
-
 <section class="sheet" id="s17"><div class="kicker">Лист 17 · интерактивная проверка</div><h2>Поиграй в исследователя</h2><p>Выбери число. Это будет результат проверки F(E). Реши: энергия разрешена или нет?</p>
 <div class="card yellow"><div class="controls"><label for="num"><b>Число F(E):</b></label><input id="num" type="range" min="-2.5" max="2.5" step=".1" value=".6"><b id="numval">0,6</b></div><div id="verdict" class="big" aria-live="polite">🟢 Разрешённая энергия</div><p id="reason">Число находится между −1 и +1.</p></div>
 <p>Попробуй по очереди: 0,6; −0,9; 1,4; −2. Теперь ты умеешь читать главный критерий модели.</p><div class="say">Важно: это учебная игра с числом F(E), а не симулятор конкретного электрона.</div></section>
-
 <section class="sheet" id="s18"><div class="kicker">Лист 18 · два края истории</div><h2>Что будет, если стенки убрать или сделать бесконечными?</h2>
 <div class="grid"><div class="card blue"><h3>Стенки исчезли</h3><div class="visual"><svg viewBox="0 0 250 110"><path d="M10 80H240" stroke="#3976b8" stroke-width="5"/><path d="M10 80 Q35 10 60 80 T110 80 T160 80 T210 80 T240 80" fill="none" stroke="#6b55b5" stroke-width="4"/></svg></div>Электрон свободен. Запрещённые промежутки исчезают.</div><div class="card orange"><h3>Стенки бесконечные</h3><div class="visual"><svg viewBox="0 0 250 110"><path d="M20 15V95H230V15" stroke="#bd8129" stroke-width="7" fill="none"/><path d="M20 65H230 M20 42H230 M20 25H230" stroke="#6b55b5" stroke-width="4"/></svg></div>Каждая яма отдельно. Остаются отдельные уровни энергии.</div></div>
 <p>Это две контрольные точки. Наш компьютерный расчёт должен правильно приближаться к обеим. Между ними — обычные конечные стенки и полосы энергии.</p></section>
-
 <section class="sheet" id="s19"><div class="kicker">Лист 19 · что сделал компьютер</div><h2>Алгоритм — это рецепт из шагов</h2><p>Компьютер не «понимает физику» как человек. Он выполняет точные инструкции.</p>
 <ol class="steps"><li>Создали одну ячейку из низкой и высокой частей.</li><li>Записали уравнение для волны в каждой части.</li><li>Научились переносить состояние волны через ячейку с помощью матриц.</li><li>Посчитали F(E) для множества значений энергии.</li><li>Нашли места, где F(E) касается уровней +1 или −1. Это края зон.</li><li>Повторили расчёт для нескольких высот U.</li><li>Проверили результат методом Рунге—Кутты 4-го порядка.</li></ol>
 <div class="card green"><b>Что такое RK4?</b><br>Это способ численно решать дифференциальное уравнение маленькими шагами. На каждом шаге программа несколько раз оценивает наклон и берёт их взвешенное среднее.</div>
 <p>Представь, что идёшь по незнакомой тропе в тумане: вместо одного огромного прыжка делаешь маленькие шаги и каждый раз проверяешь направление.</p></section>
-
 <section class="sheet" id="s20"><div class="kicker">Лист 20 · готовимся рассказать</div><h2>Как объяснить работу преподавателю простыми словами</h2>
 <div class="say"><b>Короткий рассказ:</b><br>«Я моделировал одномерный кристалл как повторяющуюся последовательность участков с низкой и высокой потенциальной энергией. Электрон в квантовой механике описывается волновой функцией. Я решил уравнение Шрёдингера на каждом участке и связал решения через одну ячейку матрицами переноса. Из периодичности кристалла получил условие Блоха. Оно показывает, что разрешённые энергии соответствуют условию |F(E)| не больше единицы. Затем программа просканировала энергию, нашла границы зон и повторила расчёт для разных высот барьера. При нулевом барьере запрещённые зоны исчезают, а при очень высоком барьере полосы сжимаются к отдельным уровням энергии одной ямы». </div>
 <h3>Проверь, что осталось в голове</h3><div class="card yellow"><p><b>1. Что означает период c?</b></p><button class="secondary" onclick="show('a1')">Показать ответ</button><div class="answer" id="a1">Длину одного повторяющегося кусочка структуры.</div><p><b>2. Что означает эВ?</b></p><button class="secondary" onclick="show('a2')">Показать ответ</button><div class="answer" id="a2">Единицу измерения энергии.</div><p><b>3. Когда энергия разрешена?</b></p><button class="secondary" onclick="show('a3')">Показать ответ</button><div class="answer" id="a3">Когда |F(E)|≤1.</div><p><b>4. Что происходит при очень высоких стенках?</b></p><button class="secondary" onclick="show('a4')">Показать ответ</button><div class="answer" id="a4">Соседние ямы почти не связаны, полосы становятся очень узкими и приближаются к отдельным уровням.</div></div>
 <div class="card green"><b>Если запомнить всего три вещи:</b><br>① Кристалл — повторяющийся узор.<br>② Разрешённые зоны — интервалы возможной энергии.<br>③ Чем выше стенки, тем меньше связь соседних ям и тем уже полосы.</div>
 <p class="big">Ты уже знаешь идею лабораторной. Формулы теперь — не страшные заклинания, а короткая запись знакомых шагов.</p></section>
+</section>
 </main>
 <script>
-const sheets=[...document.querySelectorAll('.sheet')],bar=document.getElementById('bar'),count=document.getElementById('count');
-function update(){let i=0;const y=window.scrollY+innerHeight*.35;sheets.forEach((s,n)=>{if(s.offsetTop<=y)i=n});bar.style.width=((i+1)/sheets.length*100)+'%';count.textContent='Лист '+(i+1)+' из '+sheets.length}
+const sheets=[...document.querySelectorAll('main > .sheet, #old-book .sheet')],bar=document.getElementById('bar'),count=document.getElementById('count');
+function update(){let i=0;const y=window.scrollY+innerHeight*.35;sheets.forEach((s,n)=>{if(s.offsetTop<=y)i=n});bar.style.width=((i+1)/sheets.length*100)+'%';count.textContent=i<89?'Урок '+Math.max(1,i)+' из 88':'Архив старых листов'} 
 addEventListener('scroll',update);update();
 function show(id){document.getElementById(id).classList.toggle('show')}
-const slider=document.getElementById('num');function judge(){const v=Number(slider.value),ok=Math.abs(v)<=1;document.getElementById('numval').textContent=v.toFixed(1).replace('.',',');document.getElementById('verdict').textContent=ok?'🟢 Разрешённая энергия':'🔴 Запрещённая энергия';document.getElementById('reason').textContent=ok?'Модуль числа не больше единицы: оно попало в коридор от −1 до +1.':'Модуль числа больше единицы: оно вышло за коридор от −1 до +1.'}slider.addEventListener('input',judge);judge();
+const slider=document.getElementById('num');if(slider){function judge(){const v=Number(slider.value),ok=Math.abs(v)<=1;document.getElementById('numval').textContent=v.toFixed(1).replace('.',',');document.getElementById('verdict').textContent=ok?'🟢 Разрешённая энергия':'🔴 Запрещённая энергия';document.getElementById('reason').textContent=ok?'Модуль числа не больше единицы: оно попало в коридор от −1 до +1.':'Модуль числа больше единицы: оно вышло за коридор от −1 до +1.'}slider.addEventListener('input',judge);judge();}
 </script></body></html>

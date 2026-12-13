@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Интерактивное пошаговое объяснение моделирования зонной структуры одномерного кристалла по модели Кронига—Пенни.">
+  <title>Кронига—Пенни | Компьютерное моделирование</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>window.MathJax = {tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg:#080d19; --panel:#101a2d; --panel2:#0d1627; --line:#263650;
+      --ink:#edf4ff; --muted:#9aabc4; --cyan:#56e0d1; --blue:#7aa7ff;
+      --amber:#ffbd69; --green:#77e0a4; --red:#ff8f9b; --purple:#c3a2ff;
+      --max:1160px; --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:radial-gradient(ellipse at 70% -15%,rgba(55,105,170,.22),transparent 42%),var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(8,13,25,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(95,125,164,.23)}
+    .nav{max-width:var(--max);margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+    .brand-mark{width:34px;height:34px;border:1px solid rgba(86,224,209,.55);border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-family:'IBM Plex Mono',monospace;background:rgba(86,224,209,.08)}
+    .navlinks{display:flex;gap:17px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+    .navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--ink);text-decoration:none}
+    .wrap{max-width:var(--max);margin:auto;padding:0 22px}
+    .hero{padding:84px 0 58px;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;right:-130px;top:38px;width:440px;height:440px;border-radius:50%;border:1px solid rgba(86,224,209,.12);box-shadow:0 0 0 45px rgba(86,224,209,.025),0 0 0 90px rgba(86,224,209,.02);pointer-events:none}
+    .eyebrow{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);font-size:11px;font-weight:600;display:flex;align-items:center;gap:9px}
+    .eyebrow:before{content:"";width:23px;height:1px;background:var(--cyan)}
+    h1{font-size:clamp(38px,6.6vw,74px);line-height:1.03;letter-spacing:-.065em;max-width:820px;margin:18px 0 22px}
+    h1 span{color:var(--cyan)}
+    .hero-lead{font-size:clamp(16px,2vw,20px);color:#bfcee2;max-width:720px;line-height:1.65;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:13px;font-weight:800;font-size:13px;border:1px solid var(--line);transition:.2s;cursor:pointer}
+    .btn-primary{background:var(--cyan);color:#06151a;border-color:var(--cyan)}.btn-primary:hover{background:#83f1e4;text-decoration:none;transform:translateY(-1px)}
+    .btn-quiet{background:rgba(255,255,255,.025);color:var(--ink)}.btn-quiet:hover{border-color:var(--cyan);text-decoration:none}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:830px;position:relative;z-index:1}
+    .stat{padding:16px 17px;border:1px solid var(--line);border-radius:16px;background:rgba(16,26,45,.7)}
+    .stat strong{font-family:'IBM Plex Mono',monospace;font-size:22px;display:block;color:var(--ink);letter-spacing:-.04em}
+    .stat span{font-size:11px;color:var(--muted)}
+    .section{padding:58px 0;border-top:1px solid rgba(95,125,164,.15)}
+    .section-head{display:grid;grid-template-columns:70px 1fr;gap:18px;align-items:start;margin-bottom:26px}
+    .num{font-family:'IBM Plex Mono',monospace;color:var(--cyan);font-size:13px;padding-top:8px}
+    h2{font-size:clamp(27px,4vw,40px);line-height:1.14;letter-spacing:-.05em;margin:0 0 10px}
+    .section-intro{max-width:780px;color:var(--muted);margin:0;font-size:15px}
+    h3{margin:0 0 10px;font-size:18px;letter-spacing:-.025em}
+    p{margin:8px 0 14px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card{background:linear-gradient(145deg,rgba(17,29,49,.97),rgba(12,21,37,.97));border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
+    .card.soft{background:rgba(16,26,45,.6)}
+    .card p{color:#b4c3d8;font-size:14px}
+    .tag{font-family:'IBM Plex Mono',monospace;color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:.11em;margin-bottom:9px;display:block}
+    .callout{border-left:3px solid var(--amber);background:rgba(255,189,105,.07);padding:14px 17px;border-radius:0 14px 14px 0;color:#e5d5c0;font-size:13px;margin:16px 0}
+    .callout.green{border-color:var(--green);background:rgba(119,224,164,.07);color:#c6e7d4}
+    .mono{font-family:'IBM Plex Mono',monospace}
+    .formula{background:#080f1d;border:1px solid #263957;border-radius:15px;padding:16px 18px;margin:14px 0;overflow-x:auto;color:#f4f8ff;text-align:center}
+    .formula.small{padding:10px 12px;font-size:13px}
+    .formula-note{font-size:12px;color:var(--muted);margin-top:-5px}
+    .step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:19px 0;border-bottom:1px solid rgba(95,125,164,.16)}
+    .step:last-child{border-bottom:0}.step-no{width:34px;height:34px;border:1px solid rgba(86,224,209,.42);border-radius:12px;color:var(--cyan);font-family:'IBM Plex Mono',monospace;display:grid;place-items:center;background:rgba(86,224,209,.06)}
+    .step h3{font-size:16px;margin:0 0 6px}.step p{margin:5px 0;color:#b4c3d8;font-size:13px}
+    .visual{background:#0a1221;border:1px solid #253754;border-radius:18px;padding:13px;overflow:hidden}
+    canvas{display:block;width:100%;height:auto;min-height:180px}
+    .canvas-label{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:11px 'IBM Plex Mono',monospace;padding:5px 5px 0}
+    .key{display:inline-flex;align-items:center;gap:7px}.key i{width:9px;height:9px;border-radius:3px;display:inline-block}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:15px 0 20px}
+    .control{background:#0a1221;border:1px solid #253754;border-radius:15px;padding:15px}
+    .control-head{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;font-weight:700;margin-bottom:8px}
+    .value{font:600 13px 'IBM Plex Mono',monospace;color:var(--cyan)}
+    input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}
+    .range-end{display:flex;justify-content:space-between;font:10px 'IBM Plex Mono',monospace;color:#71849f}
+    .presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+    .preset{background:transparent;color:#bfd0e6;border:1px solid var(--line);padding:8px 11px;border-radius:10px;font:11px 'IBM Plex Mono',monospace;cursor:pointer}
+    .preset:hover,.preset.active{border-color:var(--cyan);color:var(--cyan);background:rgba(86,224,209,.07)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;margin-top:16px}
+    table{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
+    th,td{padding:11px 13px;border-bottom:1px solid rgba(95,125,164,.15);text-align:left}
+    th{background:#101d31;color:#9fb3cf;font:10px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+    td{color:#d8e4f4;font-family:'IBM Plex Mono',monospace}tr:last-child td{border-bottom:0}
+    .result-note{display:flex;gap:12px;align-items:flex-start;padding:15px;border-radius:15px;border:1px solid rgba(86,224,209,.22);background:rgba(86,224,209,.055);font-size:13px;color:#c3d9e3;margin-top:14px}
+    .result-note b{color:var(--cyan)}
+    .diagram-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch}
+    .diagram{border:1px solid var(--line);border-radius:15px;padding:15px;background:#0b1424;text-align:center}
+    .diagram .art{height:80px;display:flex;justify-content:center;align-items:end;gap:4px;margin-bottom:12px}
+    .well{width:14px;border:1px solid #4d86c7;border-bottom:0;background:linear-gradient(180deg,#19385b,#142b47);border-radius:5px 5px 0 0}
+    .well:nth-child(1){height:44px}.well:nth-child(2){height:63px}.well:nth-child(3){height:36px}.well:nth-child(4){height:53px}
+    .barrier{width:9px;height:72px;background:linear-gradient(180deg,#ffbd69,#b46f33);border-radius:3px}
+    .diagram strong{font-size:13px;display:block}.diagram small{color:var(--muted);font-size:11px}
+    .pill{display:inline-flex;border:1px solid rgba(86,224,209,.3);color:var(--cyan);border-radius:999px;padding:4px 9px;font:10px 'IBM Plex Mono',monospace}
+    .figure{margin:18px 0 0}.figure img{width:100%;height:auto;border-radius:15px;border:1px solid var(--line);background:#fff;display:block}.figure figcaption{font-size:11px;color:var(--muted);padding:8px 3px}
+    .check-list{display:grid;gap:10px;margin-top:12px}.check{display:flex;gap:10px;color:#bfcee2;font-size:13px}.check:before{content:"✓";font-weight:900;color:var(--green)}
+    .speech{font-size:14px;color:#d4e1f1;line-height:1.85}.speech p{margin:0 0 13px}
+    .footer{padding:36px 0 55px;border-top:1px solid rgba(95,125,164,.15);color:var(--muted);font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .smallprint{font-size:11px;color:#7e90aa}
+    .equation-label{font:10px 'IBM Plex Mono',monospace;color:var(--cyan);text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px}
+    .no-script{padding:12px;background:#392d18;color:#ffdda7;border-radius:10px}
+    @media(max-width:850px){.navlinks{display:none}.stats{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:1fr 1fr}.section-head{grid-template-columns:45px 1fr}.hero{padding-top:60px}}
+    @media(max-width:620px){.wrap{padding:0 16px}.hero{padding:52px 0 42px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.grid-2,.grid-3,.controls,.diagram-row{grid-template-columns:1fr}.section{padding:43px 0}.section-head{grid-template-columns:34px 1fr;gap:10px}.card{padding:17px}.hero-actions .btn{width:100%}.diagram-row{gap:8px}.diagram{display:grid;grid-template-columns:90px 1fr;text-align:left;align-items:center}.diagram .art{height:68px;margin:0;align-items:center}}
+    @media print{body{background:#fff;color:#111}.topbar{display:none}.hero{padding-top:25px}.card,.visual{background:#fff;color:#111;border-color:#aaa}.card p,.section-intro,.step p{color:#333}.section{break-inside:avoid}.btn{display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#top"><span class="brand-mark">KP</span><span>Физика · моделирование</span></a>
+      <div class="navlinks">
+        <a href="#model">Модель</a><a href="#math">Математика</a><a href="#algorithm">Алгоритм</a><a href="#lab">Интерактив</a><a href="#limits">Пределы</a><a href="#defense">Защита</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="eyebrow">Модуль 02 · Одномерный кристалл</div>
+      <h1>От одной ямы<br>к <span>энергетическим зонам</span></h1>
+      <p class="hero-lead">Разбираем модель Кронига—Пенни с нуля: что такое периодический потенциал, откуда берутся формулы, почему возникают запрещённые энергии и как численно построить зонную структуру.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#model">Начать с фундамента ↓</a>
+        <a class="btn btn-quiet" href="#lab">Открыть интерактивную модель ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>1D</strong><span>одномерная решётка</span></div>
+        <div class="stat"><strong>0–10 эВ</strong><span>диапазон высот барьера</span></div>
+        <div class="stat"><strong>RK4</strong><span>интегрирование уравнения</span></div>
+        <div class="stat"><strong>7.7 × 10⁻⁹</strong><span>максимальная ошибка проверки</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="model">
+      <div class="wrap">
+        <div class="section-head"><div class="num">01 / ИДЕЯ</div><div><h2>Что вообще моделируется?</h2><p class="section-intro">Представь, что электрон движется не в пустоте, а по длинному коридору с одинаково повторяющимися подъёмами и ровными участками. Ровные участки — потенциальные ямы, подъёмы — барьеры.</p></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">Сначала — одна ячейка</span>
+            <h3>Один повторяющийся фрагмент кристалла</h3>
+            <p>В задании яма имеет ширину <b>a</b>, а расстояние до следующей такой же ямы задаёт период решётки <b>c</b>. Значит, ширина барьера равна <b>c − a</b>.</p>
+            <div class="formula">\(V(x)=\begin{cases}0,&nc&lt;x&lt;nc+a\\U,&nc+a&lt;x&lt;(n+1)c\end{cases}\)</div>
+            <p class="smallprint">Здесь n — номер ячейки: …, −1, 0, 1, 2, …; U — высота барьера относительно дна ямы.</p>
+          </div>
+          <div class="visual">
+            <div class="canvas-label"><span>ПЕРИОДИЧЕСКИЙ ПОТЕНЦИАЛ</span><span>3 ячейки</span></div>
+            <canvas id="potentialCanvas" width="900" height="280" aria-label="График периодического потенциального профиля"></canvas>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:16px">
+          <div class="card soft"><span class="tag">Яма</span><h3>Где V = 0</h3><p>Здесь электрону энергетически «дешевле» находиться. Внутри ямы волновая функция колеблется.</p></div>
+          <div class="card soft"><span class="tag">Барьер</span><h3>Где V = U</h3><p>Если энергия E меньше U, волна не колеблется как синусоида, а затухает или растёт экспоненциально.</p></div>
+          <div class="card soft"><span class="tag">Период</span><h3>Повторение через c</h3><p>Каждая следующая ячейка устроена точно так же. Именно периодичность создаёт зонную структуру.</p></div>
+        </div>
+        <div class="callout"><b>Главная мысль.</b> Отдельная яма даёт отдельные разрешённые уровни энергии. Когда одинаковых ям много и электрон может туннелировать между ними, уровни расширяются в полосы — энергетические зоны.</div>
+        <div class="diagram-row">
+          <div class="diagram"><div class="art"><span class="well"></span><span class="well"></span><span class="well"></span></div><div><strong>Одна яма</strong><small>Дискретные уровни</small></div></div>
+          <div class="diagram"><div class="art"><span class="well"></span><span class="barrier"></span><span class="well"></span><span class="barrier"></span><span class="well"></span></div><div><strong>Много ям</strong><small>Слабое туннелирование</small></div></div>
+          <div class="diagram"><div class="art" style="align-items:center;gap:5px"><i style="height:6px;width:52px;background:var(--green);border-radius:3px"></i><i style="height:6px;width:10px;background:var(--red);border-radius:3px"></i><i style="height:6px;width:36px;background:var(--green);border-radius:3px"></i><i style="height:6px;width:14px;background:var(--red);border-radius:3px"></i><i style="height:6px;width:24px;background:var(--green);border-radius:3px"></i></div><div><strong>Зоны</strong><small>Полосы энергий и промежутки</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="math">
+      <div class="wrap">
+        <div class="section-head"><div class="num">02 / МАТЕМАТИКА</div><div><h2>Строим математику с нуля</h2><p class="section-intro">Нам понадобится одна базовая идея квантовой механики: электрон описывается волновой функцией ψ(x). Не нужно заранее знать весь курс — пройдём ровно те кирпичики, которые нужны для этой модели.</p></div></div>
+        <div class="card">
+          <div class="step"><div class="step-no">1</div><div><h3>Что такое энергия и волновая функция?</h3><p>ψ(x) — математическая функция, описывающая состояние электрона. Из неё можно получить вероятность обнаружить электрон в разных местах. E — энергия этого состояния. V(x) — энергия, связанная с положением электрона в нашем потенциале.</p><div class="formula">\( -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\psi=E\psi \)</div><p>Это стационарное уравнение Шрёдингера. Слагаемое с производной отвечает за кинетическую энергию, а V(x) — за потенциальную.</p></div></div>
+          <div class="step"><div class="step-no">2</div><div><h3>Переписываем уравнение внутри ямы</h3><p>Внутри ямы потенциал равен нулю: V = 0. Переносим правую часть влево и получаем обычное уравнение гармонических колебаний.</p><div class="formula">\(\frac{d^2\psi}{dx^2}+q^2\psi=0,\qquad q=\frac{\sqrt{2mE}}{\hbar}\)</div><p>Его решение — комбинация синуса и косинуса: \(\psi_w=A\cos(qx)+B\sin(qx)\). Число q показывает, насколько быстро меняется волна в яме.</p><div class="callout green">Аналогия: как струна или пружина, которая совершает колебания. Чем больше q, тем короче длина волны.</div></div></div>
+          <div class="step"><div class="step-no">3</div><div><h3>Что происходит в барьере?</h3><p>Для начала рассматриваем энергию ниже высоты барьера: E &lt; U. Подставляем V = U.</p><div class="formula">\(\frac{d^2\psi}{dx^2}-\kappa^2\psi=0,\qquad \kappa=\frac{\sqrt{2m(U-E)}}{\hbar}\)</div><p>Решение здесь не синусоидальное, а экспоненциальное: \(\psi_b=C\cosh(\kappa x)+D\sinh(\kappa x)\). Волновая функция проникает в барьер, но быстро затухает.</p><p>Если E &gt; U, электрон проходит и этот участок как колебательную волну. Для этого случая ниже тоже учтена отдельная формула.</p></div></div>
+          <div class="step"><div class="step-no">4</div><div><h3>Связываем начало и конец участка: матрица переноса</h3><p>Чтобы не таскать за собой четыре неизвестные константы A, B, C, D, соберём состояние электрона в вектор: значение ψ и его наклон ψ′. Матрица переносит этот вектор через один участок.</p><div class="formula">\(\begin{pmatrix}\psi(a)\\\psi'(a)\end{pmatrix}=M_w\begin{pmatrix}\psi(0)\\\psi'(0)\end{pmatrix},\quad M_w=\begin{pmatrix}\cos qa&\frac{\sin qa}{q}\\-q\sin qa&\cos qa\end{pmatrix}\)</div><p>Для барьера при E &lt; U:</p><div class="formula">\(M_b=\begin{pmatrix}\cosh\kappa b&\frac{\sinh\kappa b}{\kappa}\\\kappa\sinh\kappa b&\cosh\kappa b\end{pmatrix},\qquad b=c-a\)</div><p>Вся ячейка состоит из ямы и барьера, поэтому матрицы перемножаются. Порядок соответствует тому, в каком направлении мы проходим участки.</p></div></div>
+          <div class="step"><div class="step-no">5</div><div><h3>Добавляем периодичность кристалла: условие Блоха</h3><p>В следующей ячейке форма волны такая же, но она может сдвинуться по фазе. Это и выражает условие Блоха:</p><div class="formula">\(\psi(x+c)=e^{ikc}\psi(x)\)</div><p>k — квазиимпульс (волновое число Блоха), c — период решётки. Для матрицы одной ячейки это означает, что её собственные значения равны \(e^{ikc}\) и \(e^{-ikc}\). У матрицы переноса определитель равен 1, поэтому сумма собственных значений равна её следу.</p><div class="formula">\(\boxed{F(E)=\frac{1}{2}\operatorname{Tr}M=\cos(kc)}\)</div><p>Так мы получили уравнение Кронига—Пенни: энергия E связана с квазиимпульсом k.</p></div></div>
+          <div class="step"><div class="step-no">6</div><div><h3>Получаем формулу для прямоугольной ячейки</h3><p>После перемножения матриц и вычисления следа для E &lt; U:</p><div class="formula">\(\boxed{F(E)=\cos(qa)\cosh(\kappa b)+\frac{\kappa^2-q^2}{2q\kappa}\sin(qa)\sinh(\kappa b)}\)</div><p>Если E &gt; U, вводим \(p=\sqrt{2m(E-U)}/\hbar\), и гиперболические функции переходят в обычные тригонометрические:</p><div class="formula">\(F(E)=\cos(qa)\cos(pb)-\frac{q^2+p^2}{2qp}\sin(qa)\sin(pb)\)</div><p class="smallprint">В точке E = U используется непрерывный предел этих выражений. В коде он обработан отдельно, чтобы избежать деления на ноль.</p></div></div>
+          <div class="step"><div class="step-no">7</div><div><h3>Почему возникают разрешённые и запрещённые зоны?</h3><p>Косинус любого реального числа не может быть больше 1 или меньше −1. Поэтому реальное значение k возможно только при условии:</p><div class="formula">\(\boxed{|F(E)|\leq 1\;\;\Rightarrow\;\;\text{разрешённая энергия}}\)</div><p>Если \(|F(E)|&gt;1\), такого вещественного k нет. Это запрещённая зона: в идеальной бесконечной периодической решётке нет распространяющегося состояния Блоха с такой энергией.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="algorithm">
+      <div class="wrap">
+        <div class="section-head"><div class="num">03 / ЧИСЛЕННЫЙ МЕТОД</div><div><h2>Как компьютер решает задачу</h2><p class="section-intro">Нужно не только вывести формулу, но и численно исследовать её при разных параметрах. В работе отдельно интегрируется дифференциальное уравнение и проверяется, совпадает ли численный результат с аналитическим переносом через прямоугольные участки.</p></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">Метод Рунге—Кутты 4-го порядка</span>
+            <h3>Вместо догадки — маленькие шаги</h3>
+            <p>Вводим безразмерную координату \(s=x/c\) и вторую переменную \(z=d\psi/ds\). Тогда уравнение становится системой двух уравнений первого порядка:</p>
+            <div class="formula small">\(\psi'=z,\qquad z'=\gamma(V-E)\psi\)</div>
+            <p>На каждом маленьком шаге RK4 оценивает наклон четыре раза: в начале, два раза в середине и в конце. Затем берёт их взвешенное среднее.</p>
+            <div class="formula small">\(Y_{n+1}=Y_n+\frac{h}{6}(K_1+2K_2+2K_3+K_4)\)</div>
+            <p>Две независимые начальные формы волны запускаются из единичной матрицы. После прохождения ямы и барьера получаем численную матрицу одной ячейки M.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Поиск границ зон</span>
+            <h3>Как находятся края полос?</h3>
+            <p>Для набора энергий от 0 до 10 эВ считаем \(F(E)=\operatorname{Tr}M/2\). Затем ищем участки, где кривая попадает в коридор от −1 до +1.</p>
+            <div class="check-list">
+              <div class="check">Строим сетку энергий.</div>
+              <div class="check">Отмечаем точки, где |F(E)| ≤ 1.</div>
+              <div class="check">На переходах через F = +1 или F = −1 уточняем корень методом бисекции.</div>
+              <div class="check">По F(E) восстанавливаем k = arccos(F)/c.</div>
+            </div>
+            <p class="smallprint">Бисекция — это последовательное деление интервала пополам, пока граница зоны не найдена с нужной точностью.</p>
+          </div>
+        </div>
+        <div class="result-note"><div style="font-size:19px">✓</div><div><b>Проверка реализации.</b> Для U = 5 эВ численный RK4 и точная матрица переноса сравнивались на 151 значении энергии. Максимальное абсолютное расхождение полуследа матрицы: <span class="mono">7.72 × 10⁻⁹</span>. Это означает, что численный интегратор воспроизводит аналитическое решение с высокой точностью на выбранной сетке.</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="lab">
+      <div class="wrap">
+        <div class="section-head"><div class="num">04 / ЛАБОРАТОРИЯ</div><div><h2>Покрути параметры сам</h2><p class="section-intro">Теперь ты можешь буквально увидеть, что делает барьер. Меняй его высоту и долю ширины ямы — все графики и таблица перестроятся. Масса электрона в этом учебном примере фиксирована и равна массе свободного электрона.</p></div></div>
+        <div class="card">
+          <div class="controls">
+            <div class="control"><div class="control-head"><label for="uRange">Высота барьера U</label><span class="value" id="uValue">5.0 эВ</span></div><input id="uRange" type="range" min="0" max="10" step="0.1" value="5"><div class="range-end"><span>0 · свободный электрон</span><span>10 эВ · высокий барьер</span></div></div>
+            <div class="control"><div class="control-head"><label for="fillRange">Доля ширины ямы a/c</label><span class="value" id="fillValue">0.60</span></div><input id="fillRange" type="range" min="0.3" max="0.8" step="0.01" value="0.6"><div class="range-end"><span>0.30</span><span>0.80</span></div></div>
+          </div>
+          <div class="presets"><button class="preset" data-u="0" type="button">① Свободный электрон · U=0</button><button class="preset" data-u="2" type="button">② Промежуточный · U=2</button><button class="preset active" data-u="5" type="button">③ Выраженные зоны · U=5</button><button class="preset" data-u="10" type="button">④ Сильный барьер · U=10</button></div>
+          <div class="grid-2">
+            <div><div class="visual"><div class="canvas-label"><span>ПОТЕНЦИАЛ V(x)</span><span id="potLabel">U = 5 эВ</span></div><canvas id="livePotential" width="860" height="260"></canvas></div><div class="smallprint" style="margin:8px 3px">Синие участки — ямы V=0. Янтарные — барьеры V=U.</div></div>
+            <div><div class="visual"><div class="canvas-label"><span>ДИСКРИМИНАНТ F(E)</span><span>границы ±1</span></div><canvas id="liveF" width="860" height="260"></canvas></div><div class="smallprint" style="margin:8px 3px">Когда кривая находится между горизонтальными линиями ±1, энергия разрешена.</div></div>
+          </div>
+          <div class="visual" style="margin-top:16px"><div class="canvas-label"><span>ЗОННАЯ ДИАГРАММА E(k)</span><span>первая зона Бриллюэна</span></div><canvas id="liveBands" width="1100" height="390"></canvas></div>
+          <div class="table-wrap"><table><thead><tr><th>Зона</th><th>Нижний край, эВ</th><th>Верхний край, эВ</th><th>Ширина, эВ</th><th>Следующая щель, эВ</th></tr></thead><tbody id="bandRows"><tr><td colspan="5">Вычисление…</td></tr></tbody></table></div>
+          <div class="result-note" id="liveInterpretation"><div>↗</div><div>При U = 5 эВ барьеры уже заметно ограничивают движение между соседними ямами. Полосы энергии отделяются друг от друга.</div></div>
+        </div>
+        <div class="callout"><b>Попробуй так:</b> нажми сначала «Свободный электрон», затем «Промежуточный», а потом «Сильный барьер». Смотри, как из сплошного энергетического диапазона появляются отдельные полосы, а между ними — пустые промежутки.</div>
+        <p class="smallprint">Для мгновенного отклика слайдер пересчитывает точную аналитическую функцию F(E). Итоговые границы в Python-расчёте дополнительно уточняются численным RK4-интегрированием и бисекцией.</p>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="wrap">
+        <div class="section-head"><div class="num">05 / РЕЗУЛЬТАТЫ</div><div><h2>Что показало моделирование</h2><p class="section-intro">Для основного расчёта выбраны a = 0.60 нм, c = 1.00 нм, ширина барьера b = 0.40 нм и масса m = mₑ. Это учебный набор параметров, а не подгонка под конкретный материал.</p></div></div>
+        <div class="grid-2">
+          <div class="card"><span class="tag">Наблюдение 1</span><h3>При U = 0 запрещённых зон нет</h3><p>Потенциал везде одинаков и равен нулю. Электрон становится свободным. В первой зоне Бриллюэна свободно-электронные параболы складываются без разрывов: все энергии разрешены.</p></div>
+          <div class="card"><span class="tag">Наблюдение 2</span><h3>При увеличении U полосы сужаются</h3><p>Электрону всё сложнее проникать из одной ямы в соседнюю. Туннельная связь слабеет, поэтому уровни отдельных ям меньше «размазываются» по энергии.</p></div>
+        </div>
+        <figure class="figure"><img src="figures/bandwidth_vs_U.svg" alt="Ширина первых трёх разрешённых зон в зависимости от высоты барьера"><figcaption>Рисунок. Численно найденная ширина первых трёх разрешённых зон при изменении U от 0.15 до 10 эВ.</figcaption></figure>
+        <figure class="figure"><img src="figures/bands_compare.svg" alt="Зонная диаграмма при U равном 0, 2, 5 и 10 электронвольт"><figcaption>Рисунок. Дисперсионные кривые E(k) для свободного электрона и трёх конечных высот барьера. Узкие полосы при U = 10 эВ заметно уже.</figcaption></figure>
+        <figure class="figure"><img src="figures/limits.svg" alt="Сравнение свободного электрона, конечных барьеров и уровней бесконечной ямы"><figcaption>Рисунок. Схематическое сравнение разрешённых интервалов с уровнями бесконечно глубокой изолированной ямы.</figcaption></figure>
+        <div class="card" style="margin-top:17px">
+          <h3>Числа, на которые можно сослаться в отчёте</h3>
+          <div class="table-wrap"><table><thead><tr><th>U, эВ</th><th>Первая зона, эВ</th><th>Её ширина, эВ</th><th>Промежуток до второй, эВ</th></tr></thead><tbody>
+            <tr><td>0</td><td>0 – 10 (весь диапазон)</td><td>запрещённых зон нет</td><td>0</td></tr>
+            <tr><td>2</td><td>0.4380 – 0.5181</td><td>0.0801</td><td>1.0070</td></tr>
+            <tr><td>5</td><td>0.6135 – 0.6277</td><td>0.0142</td><td>1.7148</td></tr>
+            <tr><td>10</td><td>0.7145 – 0.7164</td><td>0.00182</td><td>2.0985</td></tr>
+          </tbody></table></div>
+          <p class="smallprint">Значения округлены. Для U=0 таблица показывает выбранный расчётный интервал 0–10 эВ, а не физическую верхнюю границу спектра.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="wrap">
+        <div class="section-head"><div class="num">06 / ПРЕДЕЛЬНЫЕ СЛУЧАИ</div><div><h2>Два края задачи из формулировки</h2><p class="section-intro">Преподаватель отдельно просит рассмотреть свободный электрон и электрон, запертый в одной яме непроницаемыми стенками. Это не просто два графика — это проверки того, что модель ведёт себя физически разумно.</p></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="pill">Предел 1 · U → 0</span><h3 style="margin-top:14px">Совершенно свободный электрон</h3>
+            <p>Если барьер исчезает, потенциал становится одинаковым во всём пространстве: V(x)=0. Тогда уравнение Кронига—Пенни упрощается до:</p>
+            <div class="formula">\(F(E)=\cos(qc)\)</div>
+            <p>Косинус всегда находится между −1 и +1. Значит, любая положительная энергия разрешена и запрещённые зоны исчезают.</p>
+            <div class="callout green">Проверка пройдена: численная модель при U=0 даёт сплошной разрешённый спектр.</div>
+          </div>
+          <div class="card">
+            <span class="pill">Предел 2 · U → ∞</span><h3 style="margin-top:14px">Электрон заперт в одной яме</h3>
+            <p>Если стенки бесконечно высокие, волновая функция не выходит из ямы. На её краях ψ=0. Получается бесконечно глубокая потенциальная яма шириной a.</p>
+            <div class="formula">\(E_n=\frac{\hbar^2\pi^2n^2}{2ma^2},\quad n=1,2,3,\ldots\)</div>
+            <p>Для a=0.60 нм и массы свободного электрона первые уровни:</p>
+            <div class="formula small">\(E_1=1.0445\;\text{эВ},\quad E_2=4.1781\;\text{эВ},\quad E_3=9.4008\;\text{эВ}\)</div>
+            <p>Связь между соседними ямами исчезает, поэтому ширина каждой зоны стремится к нулю: полосы превращаются в отдельные уровни.</p>
+          </div>
+        </div>
+        <figure class="figure"><img src="figures/potential.svg" alt="Прямоугольный периодический потенциал с тремя ячейками"><figcaption>Рисунок. Используемая геометрия ячейки для U = 5 эВ: яма a = 0.60 нм и барьер b = 0.40 нм.</figcaption></figure>
+        <div class="callout">Важно: U = 10 эВ — это сильный, но всё ещё конечный барьер. Он даёт очень узкие полосы, однако точный предел U → ∞ достигается только при бесконечной высоте. Поэтому уровни бесконечной ямы приведены отдельно как аналитическая асимптотика, а не приписаны конечному U=10 эВ.</div>
+      </div>
+    </section>
+
+    <section class="section" id="scope">
+      <div class="wrap">
+        <div class="section-head"><div class="num">07 / ГРАНИЦЫ МОДЕЛИ</div><div><h2>Что мы упростили и чего не утверждаем</h2><p class="section-intro">Научная модель полезна именно тогда, когда честно указано, что она описывает, а что осталось за рамками расчёта.</p></div></div>
+        <div class="grid-3">
+          <div class="card soft"><h3>Одна координата</h3><p>Кристалл заменён одномерной цепочкой ям. Реальные кристаллы трёхмерны.</p></div>
+          <div class="card soft"><h3>Один электрон</h3><p>Не учитываются взаимодействие электронов между собой, заполнение зон и спиновые эффекты.</p></div>
+          <div class="card soft"><h3>Идеальная решётка</h3><p>Нет дефектов, примесей, тепловых колебаний и случайного беспорядка.</p></div>
+        </div>
+        <p class="section-intro" style="margin-top:17px">Конкретные a, c и диапазон U выбраны для наглядной демонстрации поведения модели. Поскольку в задании не указан конкретный материал и экспериментальные данные, прямое количественное сравнение с экспериментом не выполнялось. Вместо этого проведена проверка двух аналитических пределов, прямо указанных в задании.</p>
+      </div>
+    </section>
+
+    <section class="section" id="defense">
+      <div class="wrap">
+        <div class="section-head"><div class="num">08 / ЗАЩИТА</div><div><h2>Как рассказать преподавателю человеческим языком</h2><p class="section-intro">Ниже — короткий связный рассказ, который объясняет логику работы. Его можно использовать как основу ответа, а не заучивать формулы без понимания.</p></div></div>
+        <div class="card speech">
+          <p>«Я моделировал одномерный кристалл с помощью модели Кронига—Пенни. Кристалл в этой модели — это бесконечное повторение одинаковых ям и барьеров. Внутри ямы потенциал равен нулю, в барьере он равен U, ширина ямы — a, а период решётки — c.</p>
+          <p>Сначала я взял стационарное уравнение Шрёдингера. Внутри ямы его решение представляет собой синус и косинус, а под барьером при E меньше U — экспоненциальные функции. Чтобы связать решение в начале и конце каждого участка, я использовал матрицы переноса.</p>
+          <p>Затем я применил условие Блоха: волновая функция в следующей ячейке отличается на фазовый множитель. Из этого получается уравнение, в котором половина следа матрицы переноса равна cos(kc). Поэтому энергии разрешены только там, где модуль этой величины не превышает единицу.</p>
+          <p>Для нахождения границ зон я вычислял точную матрицу переноса прямоугольных участков и уточнял пересечения F(E)=±1 методом бисекции. Отдельно я интегрировал исходное дифференциальное уравнение методом Рунге—Кутты четвёртого порядка и сравнил полученную матрицу с аналитической: максимальная ошибка полуследа составила около 7.7 на 10 в минус девятой.</p>
+          <p>При нулевой высоте барьера электрон свободен и запрещённых зон нет. При росте барьера разрешённые зоны становятся уже, потому что электрону сложнее туннелировать между ямами. В пределе бесконечного барьера каждая яма изолирована, зоны схлопываются в дискретные уровни энергии бесконечной потенциальной ямы».</p>
+        </div>
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card soft"><h3>Что могут спросить</h3><div class="check-list"><div class="check">Почему именно |F(E)| ≤ 1?</div><div class="check">Что означает условие Блоха?</div><div class="check">Почему барьер сужает зоны?</div><div class="check">Чем отличается U=0 от U→∞?</div><div class="check">Зачем понадобился RK4, если есть формула?</div></div></div>
+          <div class="card soft"><h3>Короткие ответы</h3><p><b>|F|≤1:</b> потому что F=cos(kc), а косинус вещественного аргумента лежит от −1 до +1.</p><p><b>Блох:</b> повторение волны от ячейки к ячейке с фазовым сдвигом.</p><p><b>Сужение:</b> меньше туннелирование — меньше связь между соседними ямами.</p><p><b>RK4:</b> даёт именно численное решение исходного дифференциального уравнения и независимую проверку.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="files">
+      <div class="wrap">
+        <div class="section-head"><div class="num">09 / ФАЙЛЫ</div><div><h2>Исходники и отчёт</h2><p class="section-intro">Сайт — учебный разбор. В репозитории также лежат программа расчёта, таблицы численных результатов, графики и формальный отчёт в Markdown.</p></div></div>
+        <div class="grid-3">
+          <div class="card"><span class="tag">Модель</span><h3>model.py</h3><p>Формулы Кронига—Пенни, RK4, поиск границ зон, проверка ошибки.</p><a href="model.py">Открыть исходный код →</a></div>
+          <div class="card"><span class="tag">Отчёт</span><h3>REPORT.md</h3><p>Постановка, теория, алгоритм, численные таблицы, проверки и выводы.</p><a href="REPORT.md">Открыть отчёт →</a></div>
+          <div class="card"><span class="tag">Данные</span><h3>CSV + JSON</h3><p>Машиночитаемые результаты зон и сводка расчётов.</p><a href="data/band_edges.csv">Скачать таблицу CSV →</a></div>
+        </div>
+        <p class="smallprint" style="margin-top:20px">Математическая основа: модель Кронига—Пенни для прямоугольного периодического потенциала. Ссылки на используемые источники приведены в отчёте.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><div>Компьютерное моделирование · 3 семестр · Модуль 2</div><div>Модель Кронига—Пенни · Одномерная зонная структура</div></div></footer>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const me = 9.1093837015e-31, hbar = 1.054571817e-34, eV = 1.602176634e-19;
+    const cNm = 1.0, massRatio = 1.0;
+    const colors = {cyan:'#56e0d1', blue:'#7aa7ff', amber:'#ffbd69', green:'#77e0a4', red:'#ff8f9b', purple:'#c3a2ff', muted:'#8ca1bd', grid:'#253754', ink:'#eaf2ff'};
+    function gamma(c=cNm){return 2*massRatio*me*(c*1e-9)**2*eV/(hbar*hbar)}
+    function F(E,U,fill){
+      const g=gamma(), q=Math.sqrt(Math.max(0,g*E)), b=1-fill;
+      if(U<=1e-12) return Math.cos(q);
+      const tol=1e-10*Math.max(1,U);
+      if(E<U-tol){
+        const kap=Math.sqrt(g*(U-E)), qa=q*fill, kb=kap*b;
+        if(q<1e-12) return Math.cosh(kb)+.5*kap*fill*Math.sinh(kb);
+        return Math.cos(qa)*Math.cosh(kb)+.5*(kap/q-q/kap)*Math.sin(qa)*Math.sinh(kb);
+      }
+      if(E>U+tol){
+        const p=Math.sqrt(g*(E-U)), qa=q*fill, pb=p*b;
+        if(p<1e-12) return Math.cos(qa)-.5*q*b*Math.sin(qa);
+        return Math.cos(qa)*Math.cos(pb)-.5*(q/p+p/q)*Math.sin(qa)*Math.sin(pb);
+      }
+      return Math.cos(q*fill)-.5*q*b*Math.sin(q*fill);
+    }
+    function setupCanvas(canvas){
+      const rect=canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+      const width=Math.max(300,Math.round(rect.width*dpr)), height=Math.round(width*(canvas.height/canvas.width));
+      if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+      const ctx=canvas.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.scale(dpr,dpr);
+      return {ctx,w:canvas.width/dpr,h:canvas.height/dpr};
+    }
+    function axes(ctx,w,h,m,xTicks,yTicks,xLabel,yLabel){
+      const pw=w-m.l-m.r, ph=h-m.t-m.b;
+      ctx.strokeStyle=colors.grid;ctx.lineWidth=1;ctx.font='10px IBM Plex Mono, monospace';ctx.fillStyle=colors.muted;
+      xTicks.forEach(t=>{const x=m.l+t.pos*pw;ctx.beginPath();ctx.moveTo(x,m.t);ctx.lineTo(x,m.t+ph);ctx.stroke();ctx.fillText(t.label,x-9,m.t+ph+17);});
+      yTicks.forEach(t=>{const y=m.t+(1-t.pos)*ph;ctx.beginPath();ctx.moveTo(m.l,y);ctx.lineTo(m.l+pw,y);ctx.stroke();ctx.fillText(t.label,4,y+3);});
+      ctx.strokeStyle='#71849f';ctx.beginPath();ctx.moveTo(m.l,m.t);ctx.lineTo(m.l,m.t+ph);ctx.lineTo(m.l+pw,m.t+ph);ctx.stroke();
+      ctx.fillStyle=colors.muted;ctx.font='10px Manrope';ctx.fillText(xLabel,m.l+pw/2-35,h-4);ctx.save();ctx.translate(12,m.t+ph/2+25);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+      return {pw,ph,X:v=>m.l+v*pw,Y:v=>m.t+(1-v)*ph};
+    }
+    function drawPotential(canvas,U,fill){
+      const {ctx,w,h}=setupCanvas(canvas);ctx.clearRect(0,0,w,h);const m={l:48,r:14,t:18,b:34};
+      const {pw,ph,X,Y}=axes(ctx,w,h,m,[{pos:0,label:'0'},{pos:1/3,label:'c'},{pos:2/3,label:'2c'},{pos:1,label:'3c'}],[{pos:0,label:'0'},{pos:.5,label:(U/2).toFixed(1)},{pos:1,label:U.toFixed(1)}],'x / c','V, эВ');
+      const base=Y(0), top=Y(1);ctx.fillStyle='rgba(86,167,255,.2)';ctx.strokeStyle=colors.blue;ctx.lineWidth=1.6;
+      for(let n=0;n<3;n++){
+        const x1=X((n+fill)/3),x0=X(n/3),x2=X((n+1)/3);
+        ctx.fillRect(x0,base,x1-x0,0);ctx.fillRect(x1,top,x2-x1,base-top);
+      }
+      ctx.beginPath();for(let n=0;n<3;n++){const x0=X(n/3),x1=X((n+fill)/3),x2=X((n+1)/3);if(n===0)ctx.moveTo(x0,base);ctx.lineTo(x1,base);ctx.lineTo(x1,top);ctx.lineTo(x2,top);ctx.lineTo(x2,base);}ctx.stroke();
+      ctx.fillStyle=colors.blue;ctx.font='11px Manrope';ctx.fillText('яма V=0',X(.09),base-10);
+      if(U>0){ctx.fillStyle=colors.amber;ctx.fillText('барьер V=U',X(.42),top+16);}
+    }
+    function drawF(canvas,U,fill){
+      const {ctx,w,h}=setupCanvas(canvas);ctx.clearRect(0,0,w,h);const m={l:48,r:14,t:18,b:34};
+      const {pw,ph,X,Y}=axes(ctx,w,h,m,[{pos:0,label:'0'},{pos:.2,label:'2'},{pos:.4,label:'4'},{pos:.6,label:'6'},{pos:.8,label:'8'},{pos:1,label:'10'}],[{pos:0,label:'−3'},{pos:1/3,label:'−1'},{pos:2/3,label:'+1'},{pos:1,label:'+3'}],'E, эВ','F(E)');
+      ctx.fillStyle='rgba(119,224,164,.13)';ctx.fillRect(m.l,Y(2/3),pw,Y(1/3)-Y(2/3));
+      for(const v of [-1,1]){const yy=Y((v+3)/6);ctx.strokeStyle=colors.green;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(m.l,yy);ctx.lineTo(m.l+pw,yy);ctx.stroke();ctx.setLineDash([]);}
+      ctx.strokeStyle=colors.cyan;ctx.lineWidth=1.8;ctx.beginPath();
+      const n=1600;for(let i=0;i<=n;i++){const E=.0001+9.9999*i/n, raw=F(E,U,fill), clipped=Math.max(-3,Math.min(3,raw));const x=X(E/10),y=Y((clipped+3)/6);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+    }
+    function edge(E,U,fill){return Math.abs(F(E,U,fill))-1;}
+    function bisect(lo,hi,U,fill){let flo=edge(lo,U,fill);for(let n=0;n<50;n++){const mid=(lo+hi)/2,fm=edge(mid,U,fill);if((flo<=0&&fm<=0)||(flo>=0&&fm>=0)){lo=mid;flo=fm;}else hi=mid;}return (lo+hi)/2;}
+    function getBands(U,fill){
+      if(U<1e-10)return [{lo:0,hi:10}];
+      const N=48000,step=10/N,bands=[];let inBand=false,start=0,lastE=0;
+      for(let i=0;i<=N;i++){
+        const E=Math.max(1e-9,i*step), good=Math.abs(F(E,U,fill))<=1;
+        if(good&&!inBand){start=(i===0?0:bisect(lastE,E,U,fill));inBand=true;}
+        if(!good&&inBand){const end=bisect(lastE,E,U,fill);bands.push({lo:start,hi:end});inBand=false;}
+        lastE=E;
+      }
+      if(inBand)bands.push({lo:start,hi:10});
+      return bands;
+    }
+    function drawBands(canvas,U,fill,bands){
+      const {ctx,w,h}=setupCanvas(canvas);ctx.clearRect(0,0,w,h);const m={l:48,r:16,t:18,b:38};
+      const {pw,ph,X,Y}=axes(ctx,w,h,m,[{pos:0,label:'0'},{pos:.25,label:'0.25π'},{pos:.5,label:'0.5π'},{pos:.75,label:'0.75π'},{pos:1,label:'π'}],[{pos:0,label:'0'},{pos:.2,label:'2'},{pos:.4,label:'4'},{pos:.6,label:'6'},{pos:.8,label:'8'},{pos:1,label:'10'}],'kc / π','E, эВ');
+      const palette=[colors.cyan,colors.amber,colors.blue,colors.green,colors.purple,colors.red];
+      bands.forEach((band,j)=>{
+        const n=240,lo=Math.max(1e-8,band.lo),hi=band.hi;if(hi<=lo)return;
+        ctx.strokeStyle=palette[j%palette.length];ctx.lineWidth=2;ctx.beginPath();
+        for(let i=0;i<=n;i++){const E=lo+(hi-lo)*i/n, val=Math.max(-1,Math.min(1,F(E,U,fill))), k=Math.acos(val)/Math.PI;const x=X(k),y=Y(E/10);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+      });
+    }
+    function update(){
+      const U=Number($('uRange').value),fill=Number($('fillRange').value);
+      $('uValue').textContent=U.toFixed(1)+' эВ';$('fillValue').textContent=fill.toFixed(2);$('potLabel').textContent='U = '+U.toFixed(1)+' эВ';
+      drawPotential($('livePotential'),U,fill);drawF($('liveF'),U,fill);
+      const bands=getBands(U,fill);drawBands($('liveBands'),U,fill,bands);
+      const rows=$('bandRows');rows.innerHTML='';
+      bands.slice(0,7).forEach((b,i)=>{
+        const gap=(i<bands.length-1)?(bands[i+1].lo-b.hi).toFixed(4):'—';const tr=document.createElement('tr');
+        [String(i+1),b.lo.toFixed(4),b.hi.toFixed(4),(b.hi-b.lo).toFixed(4),gap].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td);});rows.appendChild(tr);
+      });
+      let msg='При U = '+U.toFixed(1)+' эВ компьютер нашёл '+bands.length+' разрешённых зон в диапазоне 0–10 эВ. ';
+      if(U<.05)msg+='Так как потенциал практически одинаков везде, запрещённых зон нет — получаем свободный электрон.';
+      else if(U>7)msg+='Барьер высокий: найденные полосы узкие. Электрон слабо проникает из ямы в соседнюю ячейку.';
+      else msg+='Полосы отделены запрещёнными промежутками. Изменение a/c меняет геометрию ячейки и перестраивает зоны.';
+      $('liveInterpretation').innerHTML='<div>↗</div><div>'+msg+'</div>';
+      document.querySelectorAll('.preset').forEach(btn=>btn.classList.toggle('active',Math.abs(Number(btn.dataset.u)-U)<.001));
+    }
+    $('uRange').addEventListener('input',update);$('fillRange').addEventListener('input',update);
+    document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{$('uRange').value=btn.dataset.u;update();}));
+    let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(update,100);});
+    update();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg aria-label="Периодический потенциальный профиль" role="img" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" rx="18" fill="#fff"/><text x="450.0" y="34" fill="#172b4d" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle">Периодический потенциальный профиль</text>
+<rect x="70" y="80" width="780" height="280" fill="#f7f9fc"/>
+<g stroke="#dbe4ef"><path d="M70 80V360 M200 80V360 M330 80V360 M460 80V360 M590 80V360 M720 80V360 M850 80V360 M70 360H850 M70 304H850 M70 248H850 M70 192H850 M70 136H850 M70 80H850"/></g>
+<g fill="#63748b" font-family="Arial,sans-serif" font-size="11" text-anchor="middle"><text x="70" y="384">0.0</text><text x="200" y="384">0.5</text><text x="330" y="384">1.0</text><text x="460" y="384">1.5</text><text x="590" y="384">2.0</text><text x="720" y="384">2.5</text><text x="850" y="384">3.0</text></g>
+<g fill="#63748b" font-family="Arial,sans-serif" font-size="11" text-anchor="end"><text x="55" y="364">0</text><text x="55" y="308">1</text><text x="55" y="252">2</text><text x="55" y="196">3</text><text x="55" y="140">4</text><text x="55" y="84">5</text></g>
+<polyline points="70 360 226 360 226 127 330 127 330 360 486 360 486 127 590 127 590 360 746 360 746 127 850 127 850 360" fill="none" stroke="#d97706" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M70 360H850 M70 80V360" stroke="#172b4d" stroke-width="2" fill="none"/>
+<g font-family="Arial,sans-serif"><text x="460" y="405" fill="#63748b" font-size="13" text-anchor="middle">Координата x, нм</text><text x="18" y="220" fill="#63748b" font-size="13">V(x), эВ</text><text x="205" y="340" fill="#3678cf" font-size="13" font-weight="700" text-anchor="middle">яма: V = 0</text><text x="530" y="130" fill="#d97706" font-size="13" font-weight="700" text-anchor="middle">барьер: V = U</text><text x="690" y="62" fill="#63748b" font-size="11" text-anchor="middle">a = 0.60 нм · b = 0.40 нм · c = 1.00 нм</text></g>
+</svg>

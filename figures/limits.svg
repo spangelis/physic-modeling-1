@@ -1,0 +1,14 @@
+<svg aria-label="Предельные случаи модели Кронига—Пенни" role="img" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg">
+<rect width="100%" height="100%" rx="18" fill="#fff"/><text x="450.0" y="34" fill="#172b4d" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle">Предельные случаи модели Кронига—Пенни</text>
+<rect x="230" y="75" width="620" height="300" fill="#f7f9fc"/>
+<g fill="#63748b" font-family="Arial,sans-serif" font-size="13" text-anchor="end"><text x="212" y="130">U = 0: свободный электрон</text><text x="212" y="210">U = 5 эВ</text><text x="212" y="290">U = 10 эВ</text><text x="212" y="360">U → ∞: уровни ямы</text></g>
+<line x1="230" x2="850" y1="125" y2="125" stroke="#63748b" stroke-width="10"/>
+<g stroke="#d97706" stroke-width="10"><path d="M268 205H269 M375 205H382 M516 205H554 M623 205H730 M758 205H850"/></g>
+<g stroke="#15956a" stroke-width="10"><path d="M274 285H274 M404 285H405 M609 285H614 M833 285H850"/></g>
+<g stroke="#805ad5" stroke-width="4"><path d="M295 341V369 M489 341V369 M813 341V369"/></g>
+<g fill="#805ad5" font-family="Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle"><text x="295" y="335">E1</text><text x="489" y="335">E2</text><text x="813" y="335">E3</text></g>
+<line x1="230" x2="850" y1="385" y2="385" stroke="#172b4d" stroke-width="2"/>
+<g stroke="#172b4d"><path d="M230 381V389 M354 381V389 M478 381V389 M602 381V389 M726 381V389 M850 381V389"/></g>
+<g fill="#63748b" font-family="Arial,sans-serif" font-size="11" text-anchor="middle"><text x="230" y="405">0</text><text x="354" y="405">2</text><text x="478" y="405">4</text><text x="602" y="405">6</text><text x="726" y="405">8</text><text x="850" y="405">10</text></g>
+<text x="540" y="420" fill="#63748b" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Энергия E, эВ</text>
+</svg>
